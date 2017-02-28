@@ -50,11 +50,25 @@ Now you have the AWS CLI on your EC2 instance. Let's try to use the AWS CLI to d
 
 ~~~~
 $ curl http://169.254.169.254/latest/meta-data/instance-id
-i-00d7924a1bced1313
-$ aws ec2 describe-instances --instance-ids i-00d7924a1bced1313
+i-xxxxxxxxxxxxxxxxx
+
+$ aws ec2 describe-instances --instance-ids i-xxxxxxxxxxxxxxxxx
 You must specify a region. You can also configure your region by running "aws configure".
-$ aws ec2 describe-instances --instance-ids i-00d7924a1bced1313 --region ap-southeast-2
-$ aws ec2 describe-instances --instance-ids i-00d7924a1bced1313 --region ap-southeast-2
+
+$ aws ec2 describe-instances --instance-ids i-xxxxxxxxxxxxxxxxx --region ap-southeast-2
 Unable to locate credentials. You can configure credentials by running "aws configure".
 You must specify a region. You can also configure your region by running "aws configure".
+~~~~
+
+As you can see, the AWS CLI needs a set of AWS credentials to work. We recommend that you read the following AWS documentations before proceeding to the next steps.
+
+* [About Access Keys](https://aws.amazon.com/developers/access-keys/)
+
+Now, please create a new user with the access type being "Programmatic access". In the "set permissions" step, choose "attach existing policies directly" and select "PowerUserAccess" for your exercises. Make sure to download your access keys and save it in a secure place. Remember that you do not share your access keys with anybody in any circumstances. 
+
+Run the following command to configure AWS CLI:
+
+~~~~
+$ aws configure
+$ aws ec2 describe-instances --instance-ids i-xxxxxxxxxxxxxxxxx
 ~~~~
