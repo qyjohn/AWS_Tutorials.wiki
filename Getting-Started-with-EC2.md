@@ -72,3 +72,5 @@ Run the following command to configure AWS CLI:
 $ aws configure
 $ aws ec2 describe-instances --instance-ids i-xxxxxxxxxxxxxxxxx
 ~~~~
+
+stop, start, eip, remove credential, use IAM role
