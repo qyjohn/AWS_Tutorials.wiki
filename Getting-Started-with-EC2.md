@@ -9,6 +9,8 @@ Launch EC2 instances with various AMI's, and connect to the EC2 instances via ei
 * [Connecting to Your Linux Instance from Windows Using PuTTY](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/putty.html)
 * [Connecting to Your Windows Instance](http://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/connecting_to_windows_instance.html)
 
+Remember to terminate your EC2 instance when you are done with each experiment.
+
 (2) Getting Started with LAMP
 
 First of all, we do the following experiments with Amazon Linux:
@@ -21,6 +23,8 @@ Then, we do the same on Ubuntu 14.04. When you finish this exercise, please do t
 
 * [How To Install LAMP Stack on Ubuntu 14.04 on AWS EC2](https://franciskim.co/how-to-install-lamp-stack-on-ubuntu-14-04-on-aws-ec2/)
 
+Remember to terminate your EC2 instance when you are done with each experiment.
+
 (3) Understand User Data and Metadata
 
 Now, go through the following tutorials to understand metadata and user data. Please use a t2.micro instance with an Amazon Linux AMI for this exercise.
@@ -28,5 +32,8 @@ Now, go through the following tutorials to understand metadata and user data. Pl
 * [Instance Metadata and User Data](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html)
 * [Running Commands on Your Linux Instance at Launch](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html)
 
+Remember to terminate your EC2 instance when you are done with each experiment.
+
 (4) Using AWS CLI
 
+Starting from this step, we will be using Ubuntu 16.04 for the majority of our experiments. Launch a t2.micro instance with Ubuntu 16.04
