@@ -39,9 +39,22 @@ Remember to terminate your EC2 instance when you are done with each experiment.
 Starting from this step, we will be using Ubuntu 16.04 for the majority of our experiments. Launch a t2.micro instance with Ubuntu Server 16.04 LTS AMI. SSH into the EC2 instance and do the following:
 
 ~~~~
-sudo apt-get update
-sudo apt-get install python-pip
-sudo pip install awscli
+$ sudo apt-get update
+$ sudo apt-get install python-pip
+$ sudo pip install awscli
+$ aws --version
+aws-cli/1.11.55 Python/2.7.12 Linux/4.4.0-64-generic botocore/1.5.18
 ~~~~
 
+Now you have the AWS CLI on your EC2 instance. Let's try to use the AWS CLI to describe do some simple things. Please remember to replace the instance-id and AWS region id in your "aws ec2 describe-instances" command.
 
+~~~~
+$ curl http://169.254.169.254/latest/meta-data/instance-id
+i-00d7924a1bced1313
+$ aws ec2 describe-instances --instance-ids i-00d7924a1bced1313
+You must specify a region. You can also configure your region by running "aws configure".
+$ aws ec2 describe-instances --instance-ids i-00d7924a1bced1313 --region ap-southeast-2
+$ aws ec2 describe-instances --instance-ids i-00d7924a1bced1313 --region ap-southeast-2
+Unable to locate credentials. You can configure credentials by running "aws configure".
+You must specify a region. You can also configure your region by running "aws configure".
+~~~~
