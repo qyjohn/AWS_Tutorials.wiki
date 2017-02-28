@@ -36,4 +36,12 @@ Remember to terminate your EC2 instance when you are done with each experiment.
 
 (4) Using AWS CLI
 
-Starting from this step, we will be using Ubuntu 16.04 for the majority of our experiments. Launch a t2.micro instance with Ubuntu 16.04
+Starting from this step, we will be using Ubuntu 16.04 for the majority of our experiments. Launch a t2.micro instance with Ubuntu Server 16.04 LTS AMI. SSH into the EC2 instance and do the following:
+
+~~~~
+sudo apt-get update
+sudo apt-get install python-pip
+sudo pip install awscli
+~~~~
+
+
