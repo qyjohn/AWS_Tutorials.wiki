@@ -1,1 +1,1 @@
-Welcome to the AWS_Fundermentals wiki!
+This is a set of tutorials on how to get started with the various AWS services from ground zero. Here we assume that you do not have any experiences with AWS before. The goal of these tutorials is to make you an experienced AWS user, with the capability of (1) programmatically interact with the various AWS services, and (2) building large-scale web applications on AWS.
