@@ -109,12 +109,31 @@ $ ls
 $ more credentials
 ~~~~
 
-The solution is to associate an IAM Role to your EC2 instance instead of using a set of access key and secret key in clear text. Please refer to the following AWS documentation to create an IAM Role for EC2, then associate the newly created IAM Role to your EC2 instance. In the past, we can only associate an IAM Role to an EC2 instance when we launch the EC2 instance. Starting from February 2017, we can attach IAM Role to an existing EC2 instance. 
+The solution is to associate an IAM Role to your EC2 instance instead of using a set of access key and secret key in clear text. Please refer to the following AWS documentation to create an IAM Role for EC2, then associate the newly created IAM Role to your EC2 instance. 
 
 * [IAM Roles for Amazon EC2](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html)
+
+Amazon EC2 uses an instance profile as a container for an IAM role. When you create an IAM role using the IAM console, the console creates an instance profile automatically and gives it the same name as the role to which it corresponds. If you use the Amazon EC2 console to launch an instance with an IAM role or to attach an IAM role to an instance, you choose the instance profile based on a list of instance profile names.
+
+If you use the AWS CLI, API, or an AWS SDK to create a role, you create the role and instance profile as separate actions, with potentially different names. If you then use the AWS CLI, API, or an AWS SDK to launch an instance with an IAM role or to attach an IAM role to an instance, you need to specify the instance profile name. 
+
+In the past, we can only associate an IAM Role to an EC2 instance when we launch the EC2 instance. Starting from February 2017, we can attach IAM Role to an existing EC2 instance. 
+
 * [Attach an IAM role to your existing Amazon EC2 instance](https://aws.amazon.com/about-aws/whats-new/2017/02/new-attach-an-iam-role-to-your-existing-amazon-ec2-instance/)
 
 But now you have two set of AWS credentials on your EC2 instance. One is the access key and secret key you specified using the "aws configure" command, the other is the IAM Role. How does the AWS CLI know which set of AWS credentials to use?
+
+Run the following command and look into the debug information. It looks like that the AWS CLI is still using the access key and secret key you provided earlier.
+
+~~~~
+$ aws s3 ls --debug
+......
+2017-03-01 23:43:09,271 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: env
+2017-03-01 23:43:09,271 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: assume-role
+2017-03-01 23:43:09,271 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: shared-credentials-file
+2017-03-01 23:43:09,271 - MainThread - botocore.credentials - INFO - Found credentials in shared credentials file: ~/.aws/credentials
+......
+~~~~
 
 The AWS CLI looks for credentials and configuration settings in the following order:
 
@@ -123,5 +142,23 @@ The AWS CLI looks for credentials and configuration settings in the following or
 * The AWS credentials file – located at ~/.aws/credentials on Linux, macOS, or Unix, or at C:\Users\USERNAME \.aws\credentials on Windows. This file can contain multiple named profiles in addition to a default profile.
 * The CLI configuration file – typically located at ~/.aws/config on Linux, macOS, or Unix, or at C:\Users\USERNAME \.aws\config on Windows. This file can contain a default profile, named profiles, and CLI specific configuration parameters for each.
 * Instance profile credentials – these credentials can be used on EC2 instances with an assigned instance role, and are delivered through the Amazon EC2 metadata service.
+
+Let's remove your credential file and try again. Now you can see that the AWS CLI is using your IAM Role. 
+
+~~~~
+$ cd ~/.aws
+$ rm credentials
+$ aws s3 ls --debug
+......
+2017-03-01 23:46:06,950 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: env
+2017-03-01 23:46:06,950 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: assume-role
+2017-03-01 23:46:06,950 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: shared-credentials-file
+2017-03-01 23:46:06,950 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: config-file
+2017-03-01 23:46:06,950 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: ec2-credentials-file
+2017-03-01 23:46:06,951 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: boto-config
+2017-03-01 23:46:06,951 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: container-role
+2017-03-01 23:46:06,951 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: iam-role
+......
+~~~~
 
 stop, start, eip, remove credential, use IAM role
