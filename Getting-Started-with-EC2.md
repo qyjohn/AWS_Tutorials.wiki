@@ -1,4 +1,4 @@
-(1) Launch EC2 Instances
+**(1) Launch EC2 Instances**
 
 Launch EC2 instances with various AMI's, and connect to the EC2 instances via either SSH or RDP. You should at least try Amazon Linux, Ubuntu, RHEL, and Windows. Use a t2.micro instance and terminate the instance when you are done with the exercise. The main purpose of this exercise is to get yourself familiar with the following topics:
 
@@ -11,7 +11,7 @@ Launch EC2 instances with various AMI's, and connect to the EC2 instances via ei
 
 Remember to terminate your EC2 instance when you are done with each experiment.
 
-(2) Getting Started with LAMP
+**(2) Getting Started with LAMP**
 
 First of all, we do the following experiments with Amazon Linux:
 
@@ -25,7 +25,7 @@ Then, we do the same on Ubuntu 14.04. When you finish this exercise, please do t
 
 Remember to terminate your EC2 instance when you are done with each experiment.
 
-(3) Understand User Data and Metadata
+**(3) Understand User Data and Metadata**
 
 Now, go through the following tutorials to understand metadata and user data. Please use a t2.micro instance with an Amazon Linux AMI for this exercise.
 
@@ -34,7 +34,7 @@ Now, go through the following tutorials to understand metadata and user data. Pl
 
 Remember to terminate your EC2 instance when you are done with each experiment.
 
-(4) Using AWS CLI
+**(4) Using the AWS CLI**
 
 Starting from this step, we will be using Ubuntu 16.04 for the majority of our experiments. Launch a t2.micro instance with Ubuntu Server 16.04 LTS AMI. SSH into the EC2 instance and do the following:
 
@@ -95,5 +95,33 @@ When you attempt to use the newly created AMI to launch a new instance, you may 
 * [wait](http://docs.aws.amazon.com/cli/latest/reference/ec2/wait/index.html)
 
 Now, write two bash scripts to create an AMI for an EC2 instance, then launch a new EC2 instance from the newly created AMI. The bash script should be running inside the EC2 instance from which we are creating the AMI. The first bash script should use a loop of describe-images to wait for the AMI to become available. The second bash script should use the wait command to wait for the AMI to become available.
+
+**(5) Using IAM Role**
+
+Run the following commands in your EC2 instance, you will notice a hidden folder called ".aws". In this folder, your AWS credentials (access key and secrete key) are stored in a text file, in clear text. This is a security concern, because if a person has SSH access to the EC2 instance then he/she can easily copy your AWS credentials away. If you create an AMI and share your AMI with others, you might leak your AWS credentials without knowing that. 
+
+~~~~
+$ cd ~
+$ ls
+$ ls -a
+$ cd .aws
+$ ls
+$ more credentials
+~~~~
+
+The solution is to associate an IAM Role to your EC2 instance instead of using a set of access key and secret key in clear text. Please refer to the following AWS documentation to create an IAM Role for EC2, then associate the newly created IAM Role to your EC2 instance. In the past, we can only associate an IAM Role to an EC2 instance when we launch the EC2 instance. Starting from February 2017, we can attach IAM Role to an existing EC2 instance. 
+
+* [IAM Roles for Amazon EC2](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html)
+* [Attach an IAM role to your existing Amazon EC2 instance](https://aws.amazon.com/about-aws/whats-new/2017/02/new-attach-an-iam-role-to-your-existing-amazon-ec2-instance/)
+
+But now you have two set of AWS credentials on your EC2 instance. One is the access key and secret key you specified using the "aws configure" command, the other is the IAM Role. How does the AWS CLI know which set of AWS credentials to use?
+
+The AWS CLI looks for credentials and configuration settings in the following order:
+
+* Command Line Options – region, output format and profile can be specified as command options to override default settings.
+* Environment Variables – AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, etc.
+* The AWS credentials file – located at ~/.aws/credentials on Linux, macOS, or Unix, or at C:\Users\USERNAME \.aws\credentials on Windows. This file can contain multiple named profiles in addition to a default profile.
+* The CLI configuration file – typically located at ~/.aws/config on Linux, macOS, or Unix, or at C:\Users\USERNAME \.aws\config on Windows. This file can contain a default profile, named profiles, and CLI specific configuration parameters for each.
+* Instance profile credentials – these credentials can be used on EC2 instances with an assigned instance role, and are delivered through the Amazon EC2 metadata service.
 
 stop, start, eip, remove credential, use IAM role
