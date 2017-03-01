@@ -73,4 +73,10 @@ $ aws configure
 $ aws ec2 describe-instances --instance-ids i-xxxxxxxxxxxxxxxxx
 ~~~~
 
+Use the --debug option with the AWS CLI to understand what happens during the API call. In particular, look into the time stamps to understand how much time is spent in each step. When is the API call being sent to the EC2 service endpoint? When is the HTTP response being received by the AWS CLI? 
+
+~~~~
+$ aws ec2 describe-instances --instance-ids i-xxxxxxxxxxxxxxxxx --debug
+~~~~
+
 stop, start, eip, remove credential, use IAM role
