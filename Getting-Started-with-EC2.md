@@ -79,4 +79,21 @@ Use the --debug option with the AWS CLI to understand what happens during the AP
 $ aws ec2 describe-instances --instance-ids i-xxxxxxxxxxxxxxxxx --debug
 ~~~~
 
+Read the following AWS CLI documentations, and get yourself familiar with the usage of some frequently used commands. Notice the behavior difference between a reboot and a stop/start action. Create an AMI from the running instance, then launch a new instance with the newly created AMI. 
+
+* [AWS CLI for EC2 - Available Commands](http://docs.aws.amazon.com/cli/latest/reference/ec2/)
+* [describe-instances](http://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instances.html)
+* [reboot-instances](http://docs.aws.amazon.com/cli/latest/reference/ec2/reboot-instances.html)
+* [stop-instances](http://docs.aws.amazon.com/cli/latest/reference/ec2/stop-instances.html)
+* [start-instances](http://docs.aws.amazon.com/cli/latest/reference/ec2/start-instances.html)
+* [create-image](http://docs.aws.amazon.com/cli/latest/reference/ec2/create-image.html)
+* [describe-images](http://docs.aws.amazon.com/cli/latest/reference/ec2/describe-images.html)
+* [run-instances](http://docs.aws.amazon.com/cli/latest/reference/ec2/run-instances.html)
+
+When you attempt to use the newly created AMI to launch a new instance, you may have noticed (through the describe-images command) that the newly created AMI does not immediately become available for use. This is because the API calls to create, modify, delete AWS resources are handled in an asynchronous way. The EC2 services endpoint returns "200 OK" immediately, while sending the API call to the background for processing. If you want to create a bash script to automate the process of creating an AMI and launching a new EC2 instance with the newly created AMI, you might want to use a loop to describe-images until the newly created AMI becomes available. This is going to be tricky, but fortunately the AWS CLI also provides a wait command:
+
+* [wait](http://docs.aws.amazon.com/cli/latest/reference/ec2/wait/index.html)
+
+Now, write two bash scripts to create an AMI for an EC2 instance, then launch a new EC2 instance from the newly created AMI. The bash script should be running inside the EC2 instance from which we are creating the AMI. The first bash script should use a loop of describe-images to wait for the AMI to become available. The second bash script should use the wait command to wait for the AMI to become available.
+
 stop, start, eip, remove credential, use IAM role
