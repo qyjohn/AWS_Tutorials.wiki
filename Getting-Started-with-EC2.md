@@ -177,12 +177,28 @@ $ curl http://169.254.169.254/latest/meta-data/iam/security-credentials/[Name of
 
 **(6) Some Python**
 
-Now we will use Python to interact with the EC2 service. It is OK if you have no idea about what Python is. Just type "python" and press ENTER to get started.
+Now we will use Python to interact with the EC2 service. It is OK if you have no idea about what Python is. We will learn this slowly.
+
+First we install the AWS SDK for Python (boto3).
+
+~~~~
+$ sudo pip install boto3
+~~~~
+
+Then type "python" and press ENTER to get started.
 
 ~~~~
 $ python
 Python 2.7.12 (default, Nov 19 2016, 06:48:10) 
 [GCC 5.4.0 20160609] on linux2
 Type "help", "copyright", "credits" or "license" for more information.
->>> 
+>>> import boto3
+>>> client = boto3.client('ec2', 'us-east-1')
+>>> response = client.describe_instances()
+>>> response
 ~~~~
+
+The huge block of information from the last statement might look scary. It is in JSON format and you can read more about the request and response syntax from the following documentation:
+
+* [boto3 EC2 describe_instances](http://boto3.readthedocs.io/en/latest/reference/services/ec2.html#EC2.Client.describe_instances)
+
