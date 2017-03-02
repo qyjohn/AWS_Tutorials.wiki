@@ -196,11 +196,56 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> client = boto3.client('ec2', 'us-east-1')
 >>> response = client.describe_instances()
 >>> response
+>>> exit()
 ~~~~
 
 The huge block of information from the last statement might look scary. It is in JSON format and you can read more about the request and response syntax from the following documentation:
 
 * [boto3 EC2 describe_instances](http://boto3.readthedocs.io/en/latest/reference/services/ec2.html#EC2.Client.describe_instances)
 
-If you want to read the output, we recommend that you copy the output and paste it into a "JSON beautifier" such as [JSONLint](http://jsonlint.com/) to make it look pretty. In JSONLint, copy and paste the output to the text field and click on "Validate JSON" and you will see the output in pretty format. JSONLint will also tell you that there are errors in the JSON data you paste, and you should simply ignore the error message. This is because of the The u- prefix added by Python to some of the strings in the JSON data, which means that you have a Unicode string.
+If you want to read the output, we recommend that you copy the output and paste it into a "JSON beautifier" such as [JSONLint](http://jsonlint.com/) to make it look pretty. In JSONLint, paste the output to the text field and click on "Validate JSON" and you will see the output in pretty format. JSONLint will also tell you that there are errors in the JSON data you paste, and you should simply ignore the error message. This is because of the The u- prefix added by Python to some of the strings in the JSON data, which means that you have a Unicode string. We recommend that you read the output in JSONLint and compare the output with the above-mentioned documentation. This will enable you to identify information blocks in the response from an API call. 
+
+Now, let's write some simply Python code:
+
+~~~~
+import boto3
+
+aws_region='ap-southeast-2'
+client = boto3.client('ec2', aws_region)
+response = client.describe_instances()
+reservations = response['Reservations']
+for reservation in reservations:
+	print reservation['ReservationId']
+~~~~
+
+Save the above-mentioned code block as test.py and execute it with the following command.
+
+~~~~
+$ python test.py
+~~~~
+
+In this exercise, you will see one of the most mysterious concept in EC2 - reservation. This does not mean [EC2 Reserved Instancess (RI)](https://aws.amazon.com/ec2/pricing/reserved-instances/), but rather something else. A reservation is an act of launching instances. Basically, a reservation is what you do, while an instance is what you get. If you launch multiple instances from one image via run_instances() you make one reservation, but get multiple instances. 
+
+Now we improve our test.py with a method:
+
+~~~~
+import boto3
+
+def print_instances(response):
+    reservations = response['Reservations']
+    for reservation in reservations:
+	print reservation['ReservationId']
+	instances = reservation['Instances']
+	for instance in instances:
+	        print "\t", instance['InstanceId'], "\t", instance['State']['Name']
+    return;
+
+aws_region='ap-southeast-2'
+client = boto3.client('ec2', aws_region)
+response = client.describe_instances()
+reservations = response['Reservations']
+print_instances(response)
+~~~~
+
+Using the EC2 Console, launch several EC2 instances with different number of instances for each launch. Then run the above-mention python program to see the output. Then try to stop or terminate some of the EC2 instances using the EC2 Console. After that, please modify the Python program to only print out EC2 instance in running, stopped, or terminated state.
 
