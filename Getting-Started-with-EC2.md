@@ -509,4 +509,6 @@ In this tutorial, we learn some basic skill on how to use the AWS EC2 service us
 
 As your homework, you will need to develop a bash script, a Python script, and a Java application to create an AMI from a running EC2 instance, wait for the AMI to be available, launch an EC2 instance with the newly created AMI, wait for the newly launched EC2 instance to pass 2/2 health checks, then terminate the newly launched EC2 instance. Oh yes your code needs to be running from within the EC2 instance from which you will make the new AMI. :-)
 
+Don't forget to terminate all the EC2 instances when you are done with the exercises.
+
 Have a great day! 
