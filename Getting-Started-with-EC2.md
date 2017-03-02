@@ -279,6 +279,31 @@ r-050de789729ce1ca6
 	i-02ede7ad4c4c4a463 	running
 ~~~~
 
+Now we add a single line to our test.py to enable logging for API calls to AWS, as below:
+
+~~~~
+import boto3
+import logging
+boto3.set_stream_logger(name='botocore')
+
+def print_instances(response):
+    reservations = response['Reservations']
+    for reservation in reservations:
+	print reservation['ReservationId']
+	instances = reservation['Instances']
+	for instance in instances:
+	        print "\t", instance['InstanceId'], "\t", instance['State']['Name']
+    return;
+
+aws_region='ap-southeast-2'
+client = boto3.client('ec2', aws_region)
+response = client.describe_instances()
+reservations = response['Reservations']
+print_instances(response)
+~~~~
+
+Run this code again, and you will see everything that happens in the botocore layer. 
+
 **(7) Some Java**
 
 Now we will use Java to interact with the EC2 service. Again, it is OK if you have no idea about what Java is. We will learn this slowly.
