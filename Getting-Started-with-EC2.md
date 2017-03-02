@@ -249,6 +249,36 @@ print_instances(response)
 
 Using the EC2 Console, launch several EC2 instances with different number of instances for each launch. Then run the above-mention python program to see the output. Then try to stop or terminate some of the EC2 instances using the EC2 Console. After that, please modify the Python program to only print out EC2 instance in running, stopped, or terminated state.
 
+~~~~
+$ python test.py
+r-0e0693190e19a8b05
+	i-0cb4e5013d1d94621 	running
+r-07bd3bc7bee668904
+	i-0f10d9e0bd742b5c8 	running
+r-017ec886db190ccaf
+	i-05a0199c5cc060e10 	running
+r-0c95a6176365f2ee6
+	i-033a2bd87d8772194 	running
+	i-01f403d18a05ac142 	running
+r-7aa5f7b5
+	i-81c2565d 	running
+r-05aac06c08219b86e
+	i-082b699d1ceda63c7 	running
+r-0a5115d59a9b747c9
+	i-0c19f2fad86fe7bcb 	running
+r-0388e6e951fa55b38
+	i-0a9ad30e4aef67e16 	running
+r-0ce499d203238529f
+	i-00d7924a1bced1313 	running
+r-2a009af4
+	i-5e291480 	stopped
+r-68010fb4
+	i-248be6fb 	stopped
+r-050de789729ce1ca6
+	i-0c3d4969c77cfd7ea 	running
+	i-02ede7ad4c4c4a463 	running
+~~~~
+
 **(7) Some Java**
 
 Now we will use Java to interact with the EC2 service. Again, it is OK if you have no idea about what Java is. We will learn this slowly.
