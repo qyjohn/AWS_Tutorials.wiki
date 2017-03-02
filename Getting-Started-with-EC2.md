@@ -222,6 +222,18 @@ Save the above-mentioned code block as test.py and execute it with the following
 
 ~~~~
 $ python test.py
+r-0e0693190e19a8b05
+r-07bd3bc7bee668904
+r-017ec886db190ccaf
+r-0c95a6176365f2ee6
+r-7aa5f7b5
+r-05aac06c08219b86e
+r-0a5115d59a9b747c9
+r-0388e6e951fa55b38
+r-0ce499d203238529f
+r-2a009af4
+r-68010fb4
+r-050de789729ce1ca6
 ~~~~
 
 In this exercise, you will see one of the most mysterious concept in EC2 - reservation. This does not mean [EC2 Reserved Instancess (RI)](https://aws.amazon.com/ec2/pricing/reserved-instances/), but rather something else. A reservation is an act of launching instances. Basically, a reservation is what you do, while an instance is what you get. If you launch multiple instances from one image via run_instances() you make one reservation, but get multiple instances. 
