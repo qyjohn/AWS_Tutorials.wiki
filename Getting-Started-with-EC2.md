@@ -126,7 +126,7 @@ But now you have two set of AWS credentials on your EC2 instance. One is the acc
 Run the following command and look into the debug information. It looks like that the AWS CLI is still using the access key and secret key you provided earlier.
 
 ~~~~
-$ aws s3 ls --debug
+$ aws ec2 describe-images --image-ids ami-xxxxxxxx --debug
 ......
 2017-03-01 23:43:09,271 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: env
 2017-03-01 23:43:09,271 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: assume-role
@@ -148,7 +148,7 @@ Let's remove your credential file and try again. Now you can see that the AWS CL
 ~~~~
 $ cd ~/.aws
 $ rm credentials
-$ aws s3 ls --debug
+$ aws ec2 describe-images --image-ids ami-xxxxxxxx --debug
 ......
 2017-03-01 23:46:06,950 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: env
 2017-03-01 23:46:06,950 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: assume-role
@@ -175,4 +175,14 @@ $ curl http://169.254.169.254/latest/meta-data/iam/security-credentials/
 $ curl http://169.254.169.254/latest/meta-data/iam/security-credentials/[Name of the IAM Role]
 ~~~~
 
-stop, start, eip, remove credential, use IAM role
+**(6) Some Python**
+
+Now we will use Python to interact with the EC2 service. It is OK if you have no idea about what Python is. Just type "python" and press ENTER to get started.
+
+~~~~
+$ python
+Python 2.7.12 (default, Nov 19 2016, 06:48:10) 
+[GCC 5.4.0 20160609] on linux2
+Type "help", "copyright", "credits" or "license" for more information.
+>>> 
+~~~~
