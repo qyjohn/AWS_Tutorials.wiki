@@ -143,7 +143,7 @@ The AWS CLI looks for credentials and configuration settings in the following or
 * The CLI configuration file – typically located at ~/.aws/config on Linux, macOS, or Unix, or at C:\Users\USERNAME \.aws\config on Windows. This file can contain a default profile, named profiles, and CLI specific configuration parameters for each.
 * Instance profile credentials – these credentials can be used on EC2 instances with an assigned instance role, and are delivered through the Amazon EC2 metadata service.
 
-Let's remove your credential file and try again. Now you can see that the AWS CLI is using your IAM Role. 
+Let's remove your credential file and try again. Now you can see that the AWS CLI makes two HTTP requests to obtain the AWS credentials - the first one to retrieve the name of the IAM Role, the second one to retrieve the actual AWS credentials information. 
 
 ~~~~
 $ cd ~/.aws
@@ -158,7 +158,21 @@ $ aws s3 ls --debug
 2017-03-01 23:46:06,951 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: boto-config
 2017-03-01 23:46:06,951 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: container-role
 2017-03-01 23:46:06,951 - MainThread - botocore.credentials - DEBUG - Looking for credentials via: iam-role
+2017-03-01 23:46:06,955 - MainThread - botocore.vendored.requests.packages.urllib3.connectionpool - INFO - Starting new HTTP connection (1): 169.254.169.254
+2017-03-01 23:46:06,956 - MainThread - botocore.vendored.requests.packages.urllib3.connectionpool - DEBUG - "GET /latest/meta-data/iam/security-credentials/ HTTP/1.1" 200 10
+2017-03-01 23:46:06,957 - MainThread - botocore.vendored.requests.packages.urllib3.connectionpool - INFO - Starting new HTTP connection (1): 169.254.169.254
+2017-03-01 23:46:06,958 - MainThread - botocore.vendored.requests.packages.urllib3.connectionpool - DEBUG - "GET /latest/meta-data/iam/security-credentials/Test-EC2-Role HTTP/1.1" 200 906
+2017-03-01 23:46:06,959 - MainThread - botocore.credentials - DEBUG - Found credentials from IAM Role: Test-EC2-Role
 ......
+~~~~
+
+Now, remove the IAM Role from the EC2 instance using the EC2 Console. This can be done by selecting "No Role" on the "Attach/Replace IAM role" screen. Run the above-mentioned command again, you will see that although you still have the name of the IAM Role, but the AWS credentials are no longer there.
+
+Associate and dis-associate IAM Role to your EC2 instance, then use the following commands to observe the behavior changes. 
+
+~~~~
+$ curl http://169.254.169.254/latest/meta-data/iam/security-credentials/
+$ curl http://169.254.169.254/latest/meta-data/iam/security-credentials/[Name of the IAM Role]
 ~~~~
 
 stop, start, eip, remove credential, use IAM role
