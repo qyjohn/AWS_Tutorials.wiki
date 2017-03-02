@@ -226,7 +226,7 @@ $ python test.py
 
 In this exercise, you will see one of the most mysterious concept in EC2 - reservation. This does not mean [EC2 Reserved Instancess (RI)](https://aws.amazon.com/ec2/pricing/reserved-instances/), but rather something else. A reservation is an act of launching instances. Basically, a reservation is what you do, while an instance is what you get. If you launch multiple instances from one image via run_instances() you make one reservation, but get multiple instances. 
 
-Now we improve our test.py with a method:
+Now we improve our test.py with a print_instances() method to print out all the EC2 instances in a region:
 
 ~~~~
 import boto3
@@ -249,3 +249,38 @@ print_instances(response)
 
 Using the EC2 Console, launch several EC2 instances with different number of instances for each launch. Then run the above-mention python program to see the output. Then try to stop or terminate some of the EC2 instances using the EC2 Console. After that, please modify the Python program to only print out EC2 instance in running, stopped, or terminated state.
 
+**(6) Some Java**
+
+Now we will use Java to interact with the EC2 service. Again, it is OK if you have no idea about what Java is. We will learn this slowly.
+
+First we will need to install the Java Development Kit (JDK) from Oracle:
+
+~~~~
+$ sudo add-apt-repository ppa:webupd8team/java
+$ sudo apt update; sudo apt install oracle-java8-installer
+$ javac -version
+javac 1.8.0_121
+$ java -version
+java version "1.8.0_121"
+Java(TM) SE Runtime Environment (build 1.8.0_121-b13)
+Java HotSpot(TM) 64-Bit Server VM (build 25.121-b13, mixed mode)
+~~~~
+
+Next we will need to download and install the AWS SDK for Java:
+
+~~~~
+$ cd ~
+$ wget https://sdk-for-java.amazonwebservices.com/latest/aws-java-sdk.zip
+$ sudo apt-get install zip
+$ unzip aws-java-sdk.zip
+~~~~
+
+Depending on when you download the AWS SDK for Java, you will get a different version number when you unzip aws-java-sdk.zip. In my case I have aws-java-sdk-1.11.98. Now we will need to set the CLASSPATH environment variable for your Java application to work. It is recommended that you put this CLASSPATH definition into your .bashrc so that you do not need to do this every time you open a new SSH connection to the instance. 
+
+~~~~
+$ export CLASSPATH=~/aws-java-sdk-1.11.98/lib/aws-java-sdk-1.11.98.jar:~/aws-java-sdk-1.11.98/third-party/lib/*:.
+~~~~
+
+In the above-mentioned CLASSPATH definition, we use a wildcard * to include all the JAR files under a directory. This is not a well known feature that was introduced in Java 1.6 but you should know about it. Also, we recommend that you read the following Oracle documentation on CLASSPATH to understand how it works. 
+
+* [setting the class path](http://docs.oracle.com/javase/7/docs/technotes/tools/solaris/classpath.html)
