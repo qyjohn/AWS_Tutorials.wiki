@@ -295,7 +295,6 @@ Now we add a single line to our test.py to enable logging for API calls to AWS, 
 
 ~~~~
 import boto3
-import logging
 boto3.set_stream_logger(name='botocore')
 
 def print_instances(response):
@@ -499,3 +498,15 @@ Reservation: r-050de789729ce1ca6
 For more information on logging for the AWS SDK for Java, we recommend that you read through the following AWS documentation:
 
 * [Logging AWS SDK for Java Calls](http://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/java-dg-logging.html)
+
+Also, you should start learning how to read Java docs:
+
+* [AWS SDK for Java API Reference](http://docs.aws.amazon.com/AWSJavaSDK/latest/javadoc/index.html)
+
+**(8) Summary and Homework**
+
+In this tutorial, we learn some basic skill on how to use the AWS EC2 service using the AWS EC2 Console, the AWS CLI, the AWS SDK for Python (boto3), and the AWS SDK for Java. As you can see, once you know how to do all these they are in fact quite simple! 
+
+As your homework, you will need to develop a bash script, a Python script, and a Java application to create an AMI from a running EC2 instance, wait for the AMI to be available, launch an EC2 instance with the newly created AMI, wait for the newly launched EC2 instance to pass 2/2 health checks, then terminate the newly launched EC2 instance.
+
+Have a great day! 
