@@ -202,3 +202,5 @@ The huge block of information from the last statement might look scary. It is in
 
 * [boto3 EC2 describe_instances](http://boto3.readthedocs.io/en/latest/reference/services/ec2.html#EC2.Client.describe_instances)
 
+If you want to read the output, we recommend that you copy the output and paste it into a "JSON beautifier" such as [JSONLint](http://jsonlint.com/) to make it look pretty. In JSONLint, copy and paste the output to the text field and click on "Validate JSON" and you will see the output in pretty format. JSONLint will also tell you that there are errors in the JSON data you paste, and you should simply ignore the error message. This is because of the The u- prefix added by Python to some of the strings in the JSON data, which means that you have a Unicode string.
+
