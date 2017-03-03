@@ -112,7 +112,7 @@ xvdb              0.08         0.95         0.01       5569         40
 xvdc              0.06         0.75         0.00       4380          0
 ~~~~
 
-The CPU status line has just a few columns of output (the man pages for iostat were used for the list below):
+The CPU status line has the following columns:
 
 * %user: The percentage of CPU utilization that occurred while executing at the user level (this is the application usage).
 * %nice: The percentage of CPU utilization that occurred while executing at the user level with nice priority.
@@ -121,6 +121,16 @@ The CPU status line has just a few columns of output (the man pages for iostat w
 * %steal: The percentage of time spent in involuntary wait by the virtual CPU or CPUs while the hypervisor was servicing another virtual processor.
 * %idle: The percentage of time that the CPU or CPUs were idle and the systems did not have an outstanding disk I/O request.
 
+The xvda line shows the disk I/O activities for the root EBS volume. On average there are 1.61 transactions per second (tps). Since the operating system is booted, there have been 242196 KB read from /dev/xvda and 155912 KB written to /dev/xvda, resulting in 41.52 KB/s for reads and 26.73 KB/s for writes.
+
+So, how is the KB/s data calculated?
+
+~~~~
+$ uptime
+ 02:04:26 up  1:37,  2 users,  load average: 0.00, 0.00, 0.00
+~~~~
+
+As you can see, the operating system has been up and running for 1 hour and 37 minutes, which is approximately 5820 seconds. For reads, 242196 / 5820 = 41.61 KB/s; for writes, 155912 / 5820 = 26.80 KB/s. These numbers are pretty close to the above-mentioned iostat output.
 
 IOBench
 
