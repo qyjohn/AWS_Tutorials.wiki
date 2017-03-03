@@ -94,6 +94,34 @@ Block devices:
 254 mdp
 ~~~~
 
+**(2) Observing Disk I/O**
+
+In Linux, people usually observe disk I/O activities using iostat, which is included in the sysstat package.
+
+~~~~
+$ sudo apt-get install sysstat
+$ iostat 
+Linux 4.4.0-64-generic (ip-172-31-12-86) 	03/03/2017 	_x86_64_	(4 CPU)
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+           0.04    0.00    0.05    0.07    0.09   99.74
+
+Device:            tps    kB_read/s    kB_wrtn/s    kB_read    kB_wrtn
+xvda              1.61        41.52        26.73     242196     155912
+xvdb              0.08         0.95         0.01       5569         40
+xvdc              0.06         0.75         0.00       4380          0
+~~~~
+
+The CPU status line has just a few columns of output (the man pages for iostat were used for the list below):
+
+* %user: The percentage of CPU utilization that occurred while executing at the user level (this is the application usage).
+* %nice: The percentage of CPU utilization that occurred while executing at the user level with nice priority.
+* %system: The percentage of CPU utilization that occurred while executing at the system level (kernel).
+* %iowait: The percentage of time that the CPU or CPUs were idle during which the system had an outstanding disk I/O request.
+* %steal: The percentage of time spent in involuntary wait by the virtual CPU or CPUs while the hypervisor was servicing another virtual processor.
+* %idle: The percentage of time that the CPU or CPUs were idle and the systems did not have an outstanding disk I/O request.
+
+
 IOBench
 
 When you have two instance-store volumes of the same size, you can create a RAID0 disk array that is twice as big. The benefit of using RAID0 is that when you perform disk I/O the I/O can be done on two disks in parallel, which significantly improves disk I/O performance. 
