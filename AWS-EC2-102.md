@@ -182,6 +182,35 @@ xvdb              0.00         0.00         0.00          0          0
 xvdc              0.00         0.00         0.00          0          0
 ~~~~
 
+Now, we test the write throughput for /dev/xvda by creating a 5 GB test file:
+
+~~~~
+$ dd if=/dev/zero of=~/testfile bs=1M count=5000 oflag=direct 
+5000+0 records in
+5000+0 records out
+5242880000 bytes (5.2 GB, 4.9 GiB) copied, 41.4435 s, 127 MB/s
+~~~~
+
+The iostat output is 
+
+~~~~
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+           0.00    0.00    0.50   24.37    0.00   75.13
+
+Device:            tps    kB_read/s    kB_wrtn/s    kB_read    kB_wrtn
+xvda            945.00         8.00    120492.00          8     120492
+xvdb              0.00         0.00         0.00          0          0
+xvdc              0.00         0.00         0.00          0          0
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+           0.00    0.00    0.25   24.37    0.00   75.38
+
+Device:            tps    kB_read/s    kB_wrtn/s    kB_read    kB_wrtn
+xvda            951.00         0.00    121728.00          0     121728
+xvdb              0.00         0.00         0.00          0          0
+xvdc              0.00         0.00         0.00          0          0
+~~~~
+
 Now, let's do a similar test for /dev/xvdb, which is your first instance-store volume:
 
 ~~~~
@@ -208,6 +237,33 @@ avg-cpu:  %user   %nice %system %iowait  %steal   %idle
 Device:            tps    kB_read/s    kB_wrtn/s    kB_read    kB_wrtn
 xvda              0.00         0.00         0.00          0          0
 xvdb           6257.00    800896.00         0.00     800896          0
+xvdc              0.00         0.00         0.00          0          0
+~~~~
+
+Now we test how fast we can write to the instance 
+
+~~~~
+$ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=20000 oflag=direct 
+20000+0 records in
+20000+0 records out
+20971520000 bytes (21 GB, 20 GiB) copied, 274.505 s, 76.4 MB/s
+~~~~
+
+~~~~
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+           0.00    0.00    0.25   24.18    0.00   75.57
+
+Device:            tps    kB_read/s    kB_wrtn/s    kB_read    kB_wrtn
+xvda              0.00         0.00         0.00          0          0
+xvdb            669.00         0.00     82944.00          0      82944
+xvdc              0.00         0.00         0.00          0          0
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+           0.00    0.00    1.00   24.00    0.00   75.00
+
+Device:            tps    kB_read/s    kB_wrtn/s    kB_read    kB_wrtn
+xvda              0.00         0.00         0.00          0          0
+xvdb            702.00         4.00     87040.00          4      87040
 xvdc              0.00         0.00         0.00          0          0
 ~~~~
 
