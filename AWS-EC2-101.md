@@ -246,13 +246,13 @@ Now we improve our test.py with a print_instances() method to print out all the 
 import boto3
 
 def print_instances(response):
-    reservations = response['Reservations']
-    for reservation in reservations:
-	print reservation['ReservationId']
-	instances = reservation['Instances']
-	for instance in instances:
-	        print "\t", instance['InstanceId'], "\t", instance['State']['Name']
-    return;
+	reservations = response['Reservations']
+	for reservation in reservations:
+		print reservation['ReservationId']
+		instances = reservation['Instances']
+		for instance in instances:
+			print "\t", instance['InstanceId'], "\t", instance['State']['Name']
+	return;
 
 aws_region='ap-southeast-2'
 client = boto3.client('ec2', aws_region)
@@ -299,13 +299,13 @@ import boto3
 boto3.set_stream_logger(name='botocore')
 
 def print_instances(response):
-    reservations = response['Reservations']
-    for reservation in reservations:
-	print reservation['ReservationId']
-	instances = reservation['Instances']
-	for instance in instances:
-	        print "\t", instance['InstanceId'], "\t", instance['State']['Name']
-    return;
+	reservations = response['Reservations']
+	for reservation in reservations:
+		print reservation['ReservationId']
+		instances = reservation['Instances']
+		for instance in instances:
+			print "\t", instance['InstanceId'], "\t", instance['State']['Name']
+	return;
 
 aws_region='ap-southeast-2'
 client = boto3.client('ec2', aws_region)
