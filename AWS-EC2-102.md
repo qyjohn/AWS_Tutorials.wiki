@@ -214,13 +214,23 @@ xvdc              0.00         0.00         0.00          0          0
 Now, let's do a similar test for /dev/xvdb, which is your first instance-store volume:
 
 ~~~~
+ubuntu@ip-172-31-12-86:~$ sudo dd if=/dev/xvdb of=/dev/null bs=1M
+38392+0 records in
+38392+0 records out
+40256929792 bytes (40 GB, 37 GiB) copied, 111.025 s, 363 MB/s
+
 $ sudo dd if=/dev/xvdb of=/dev/null bs=1M
 38392+0 records in
 38392+0 records out
-40256929792 bytes (40 GB, 37 GiB) copied, 72.1827 s, 558 MB/s
+40256929792 bytes (40 GB, 37 GiB) copied, 114.293 s, 352 MB/s
+
+$ sudo dd if=/dev/xvdb of=/dev/null bs=1M
+38392+0 records in
+38392+0 records out
+40256929792 bytes (40 GB, 37 GiB) copied, 111.946 s, 360 MB/s
 ~~~~
 
-On average we achieve 558 MB/s, but from time to time iostat reports over 800 MB/s during peak time.
+On average we achieve 350 MB/s, but from time to time iostat reports over 800 MB/s during peak time.
 
 ~~~~
 avg-cpu:  %user   %nice %system %iowait  %steal   %idle
