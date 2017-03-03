@@ -1,6 +1,6 @@
 Covering different storage options such as EBS volumes, instance-store volumes, and S3. We will also talk about RAID, NFS, EFS, distributed file systems, and benchmark tools. 
 
-(1) Instance Store Volumes
+**(1) Instance Store Volumes**
 
 If we look at the metrics of the different instance types, we notice that some instance types have "SSD Storage" while some other instance types have "EBS Only". Here the "SSD Storage" refers to the instance-store volumes, which are also called ephemeral volumes. An EC2 instance might have more than one instance-store volumes, depending on the instance type. The storage is located on disks that are physically attached to the host computer. Instance store volumes are ideal for temporary storage of information that changes frequently, such as buffers, caches, scratch data, and other temporary content.
 
@@ -94,3 +94,6 @@ Block devices:
 254 mdp
 ~~~~
 
+IOBench
+
+When you have two instance-store volumes of the same size, you can create a RAID0 disk array that is twice as big. The benefit of using RAID0 is that when you perform disk I/O the I/O can be done on two disks in parallel, which significantly improves disk I/O performance. 
