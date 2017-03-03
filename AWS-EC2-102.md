@@ -246,7 +246,17 @@ Now we test how fast we can write to the instance
 $ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=20000 oflag=direct 
 20000+0 records in
 20000+0 records out
-20971520000 bytes (21 GB, 20 GiB) copied, 274.505 s, 76.4 MB/s
+20971520000 bytes (21 GB, 20 GiB) copied, 181.982 s, 115 MB/s
+
+$ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=20000 oflag=direct 
+20000+0 records in
+20000+0 records out
+20971520000 bytes (21 GB, 20 GiB) copied, 137.525 s, 152 MB/s
+
+$ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=20000 oflag=direct 
+20000+0 records in
+20000+0 records out
+20971520000 bytes (21 GB, 20 GiB) copied, 139.974 s, 150 MB/s
 ~~~~
 
 ~~~~
