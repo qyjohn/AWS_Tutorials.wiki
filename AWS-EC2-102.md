@@ -182,39 +182,10 @@ xvdb              0.00         0.00         0.00          0          0
 xvdc              0.00         0.00         0.00          0          0
 ~~~~
 
-Now, we test the write throughput for /dev/xvda by creating a 5 GB test file:
+Now, let's do a similar test for /dev/xvdb, which is your first instance-store volume.
 
 ~~~~
-$ dd if=/dev/zero of=~/testfile bs=1M count=5000 oflag=direct 
-5000+0 records in
-5000+0 records out
-5242880000 bytes (5.2 GB, 4.9 GiB) copied, 41.4435 s, 127 MB/s
-~~~~
-
-The iostat output is 
-
-~~~~
-avg-cpu:  %user   %nice %system %iowait  %steal   %idle
-           0.00    0.00    0.50   24.37    0.00   75.13
-
-Device:            tps    kB_read/s    kB_wrtn/s    kB_read    kB_wrtn
-xvda            945.00         8.00    120492.00          8     120492
-xvdb              0.00         0.00         0.00          0          0
-xvdc              0.00         0.00         0.00          0          0
-
-avg-cpu:  %user   %nice %system %iowait  %steal   %idle
-           0.00    0.00    0.25   24.37    0.00   75.38
-
-Device:            tps    kB_read/s    kB_wrtn/s    kB_read    kB_wrtn
-xvda            951.00         0.00    121728.00          0     121728
-xvdb              0.00         0.00         0.00          0          0
-xvdc              0.00         0.00         0.00          0          0
-~~~~
-
-Now, let's do a similar test for /dev/xvdb, which is your first instance-store volume:
-
-~~~~
-ubuntu@ip-172-31-12-86:~$ sudo dd if=/dev/xvdb of=/dev/null bs=1M
+$ sudo dd if=/dev/xvdb of=/dev/null bs=1M
 38392+0 records in
 38392+0 records out
 40256929792 bytes (40 GB, 37 GiB) copied, 111.025 s, 363 MB/s
@@ -250,7 +221,7 @@ xvdb           6257.00    800896.00         0.00     800896          0
 xvdc              0.00         0.00         0.00          0          0
 ~~~~
 
-Now we test how fast we can write to the instance 
+Now we test how fast we can write to the instance store volume:
 
 ~~~~
 $ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=20000 oflag=direct 
@@ -268,6 +239,8 @@ $ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=20000 oflag=direct
 20000+0 records out
 20971520000 bytes (21 GB, 20 GiB) copied, 139.974 s, 150 MB/s
 ~~~~
+
+On average we achieve 150 MB/s, but from time to time iostat reports over 800 MB/s during peak time.
 
 ~~~~
 avg-cpu:  %user   %nice %system %iowait  %steal   %idle
@@ -287,6 +260,34 @@ xvdb            702.00         4.00     87040.00          4      87040
 xvdc              0.00         0.00         0.00          0          0
 ~~~~
 
-IOBench
+**(3) Disk Array with RAID0**
 
 When you have two instance-store volumes of the same size, you can create a RAID0 disk array that is twice as big. The benefit of using RAID0 is that when you perform disk I/O the I/O can be done on two disks in parallel, which significantly improves disk I/O performance. 
+
+~~~~
+$ sudo mdadm --create --verbose /dev/md0 --level=0 --name=MY_RAID --raid-devices=2 /dev/xvdb /dev/xvdc
+mdadm: chunk size defaults to 512K
+mdadm: /dev/xvdb appears to contain an ext2fs file system
+       size=39313408K  mtime=Fri Mar  3 00:27:12 2017
+mdadm: /dev/xvdc appears to contain an ext2fs file system
+       size=39313408K  mtime=Thu Jan  1 00:00:00 1970
+Continue creating array? y
+mdadm: Defaulting to version 1.2 metadata
+mdadm: array /dev/md0 started.
+
+$ sudo mkfs.ext4 /dev/md0
+mke2fs 1.42.13 (17-May-2015)
+Creating filesystem with 19640320 4k blocks and 4915200 inodes
+Filesystem UUID: 29960103-7409-4784-85eb-3ddb08c6cb80
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000, 7962624, 11239424
+
+Allocating group tables: done                            
+Writing inode tables: done                            
+Creating journal (32768 blocks): done
+Writing superblocks and filesystem accounting information: done   
+
+$ sudo mount /dev/md0 /mnt
+~~~~
+
