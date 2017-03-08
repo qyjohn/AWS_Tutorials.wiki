@@ -132,7 +132,7 @@ $ uptime
 
 As you can see, the operating system has been up and running for 1 hour and 37 minutes, which is approximately 5820 seconds. For reads, 242196 / 5820 = 41.61 KB/s; for writes, 155912 / 5820 = 26.80 KB/s. These numbers are pretty close to the above-mentioned iostat output.
 
-You can use iostat to observe the disk I/O activities in real time. In the following command output, the iostat program use a 1 second monitoring interval. You see a lot of 0's because you do not have any disk I/O activity.
+You can use iostat to observe the disk I/O activities in real time. In the following command output, the iostat program uses a 1 second monitoring interval. When you do not have any disk I/O activity on the system, you see a lot of 0's in the output.
 
 ~~~~
 $ iostat 1
@@ -153,7 +153,11 @@ xvdb              0.00         0.00         0.00          0          0
 xvdc              0.00         0.00         0.00          0          0
 ~~~~
 
-Open a new SSH connection to the EC2 instance, issue the following command to copy all the content on /dev/xvda to /dev/null (a null device), with a block size of 1 MB.
+Open a new SSH connection to the EC2 instance, issue the following command to copy all the content on /dev/xvda to /dev/null (a null device), with a block size of 1 MB. We recommend that you read the following Wikipedia document to understand how dd, /dev/null and /dev/zero works.
+
+* [dd](https://en.wikipedia.org/wiki/Dd_(Unix))
+* [/dev/null](https://en.wikipedia.org/wiki/Null_device)
+* [/dev/zero](https://en.wikipedia.org/wiki//dev/zero)
 
 ~~~~
 $ sudo dd if=/dev/xvda of=/dev/null bs=1M
@@ -162,7 +166,7 @@ $ sudo dd if=/dev/xvda of=/dev/null bs=1M
 8589934592 bytes (8.6 GB, 8.0 GiB) copied, 136.916 s, 62.7 MB/s
 ~~~~
 
-Now go back to the SSH window running iostat, you will see something similar to the following. In terms of CPU utilization, you have 24.43% iowait, and 75.57% idle. If you remember that we are using an m3.xlarge instance type with 4 vCPU, you will know that 1/4 = 25%. Obviously one of your 4 vCPU is waiting for disk I/O all the time, because the dd process is running in a single thread fashion. Since the other 3 vCPU are doing nothing, you have 3/4 = 75% idle. In terms of disk I/O, you have 454 transactions per second (tps), with a read throughput of 58112 KB/s. Remember that 58112/454 = 128, so the size of each transaction (one I/O request to the disk) is 128 KB. With this test, you know that your 8 GB root EBS volume on an m3.xlarge instance can read at approximately 60 MB/s.
+Now go back to the SSH window running iostat, you will see something similar to the following. In terms of CPU utilization, you have 24.43% iowait, and 75.57% idle. If you remember that we are using an m3.xlarge instance type with 4 vCPU, you will know that 1/4 = 25%. Obviously one of your 4 vCPU is waiting for disk I/O all the time, because the dd process is running in a single thread fashion. Since the other 3 vCPU are doing nothing, you have 3/4 = 75% idle. In terms of disk I/O, you have 454 transactions per second (tps), with a read throughput of 58112 KB/s. Remember that 58112/454 = 128, so the size of each transaction (one I/O request to the disk) is 128 KB. With this test, you know that your 8 GB root EBS volume on an m3.xlarge instance can read at approximately 60 MB/s at its peak performance.
 
 ~~~~
 avg-cpu:  %user   %nice %system %iowait  %steal   %idle
@@ -182,7 +186,9 @@ xvdb              0.00         0.00         0.00          0          0
 xvdc              0.00         0.00         0.00          0          0
 ~~~~
 
-Now, let's do a similar test for /dev/xvdb, which is your first instance-store volume.
+**(3) Disk I/O Characteristics of Instance Store Volumes**
+
+Now we have some rough idea about how to use the dd program to drive disk I/O, and how to use iostat to observe disk I/O. Let's do some experiments to see how your instance-store volumes performs. We will do this test on /dev/xvdb, which is your first instance-store volume.
 
 ~~~~
 $ sudo dd if=/dev/xvdb of=/dev/null bs=1M
@@ -201,7 +207,7 @@ $ sudo dd if=/dev/xvdb of=/dev/null bs=1M
 40256929792 bytes (40 GB, 37 GiB) copied, 111.946 s, 360 MB/s
 ~~~~
 
-On average we achieve 350 MB/s, but from time to time iostat reports over 800 MB/s during peak time.
+As shown in the command outputs, the test results are quite similar. On average we achieve 350 MB/s in read capacity, but from time to time iostat reports over 800 MB/s during peak time.
 
 ~~~~
 avg-cpu:  %user   %nice %system %iowait  %steal   %idle
@@ -260,7 +266,7 @@ xvdb            702.00         4.00     87040.00          4      87040
 xvdc              0.00         0.00         0.00          0          0
 ~~~~
 
-**(3) Disk Array with RAID0**
+**(4) Disk Array with RAID0**
 
 When you have two instance-store volumes of the same size, you can create a RAID0 disk array that is twice as big. The benefit of using RAID0 is that when you perform disk I/O the I/O can be done on two disks in parallel, which significantly improves disk I/O performance. 
 
