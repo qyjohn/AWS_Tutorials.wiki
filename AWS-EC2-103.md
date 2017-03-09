@@ -1,1 +1,5 @@
-Setting up S3 buckets and upload objects to S3. Create a simple web application that can upload content (pictures) to S3, using the AWS SDK for PHP.
+This section covers the EBS volumes on your EC2 instances. We introduce shared file systems such as NFS and the EFS service. We also cover some basics on distributed file systems such as MooseFS and GlusterFS.
+
+
+**(1) EBS Volume**
+
