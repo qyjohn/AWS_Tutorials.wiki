@@ -335,3 +335,11 @@ $ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=40000 oflag=direct
 40000+0 records out
 41943040000 bytes (42 GB, 39 GiB) copied, 159.563 s, 263 MB/s
 ~~~~
+
+**(5) Summary and Homework**
+
+In this tutorial, we introduce the instance-store volumes on your EC2 instances. We learn how to observe disk I/O activities using dd and iostat. We also learn how to set up a RAID0 disk array using multiple instance-store volumes.
+
+As you homework, you will need to launch multiple EC2 instances with different instance types to understand the performance difference of their instance-store volumes. You should at least test all the instance types for the C3, R3, and I2 product family. The final product will be a table with the EC2 instance type, single disk read and write throughput observed (averaged value of at least 3 tests), RAID0 disk array (of all instance-store volumes on the EC2 instance) read and write throughput observed (averaged value of at least 3 tests).
+
+Please remember to terminate all EC2 instances when you are done with your exercise.
