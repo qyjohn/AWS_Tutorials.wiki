@@ -227,7 +227,7 @@ xvdb           6257.00    800896.00         0.00     800896          0
 xvdc              0.00         0.00         0.00          0          0
 ~~~~
 
-Now we test how fast we can write to the instance store volume:
+Now we take a look at how fast we can write to the instance-store volume:
 
 ~~~~
 $ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=20000 oflag=direct 
@@ -246,7 +246,9 @@ $ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=20000 oflag=direct
 20971520000 bytes (21 GB, 20 GiB) copied, 139.974 s, 150 MB/s
 ~~~~
 
-On average we achieve 150 MB/s, but from time to time iostat reports over 800 MB/s during peak time.
+It is interesting that the first test only achieved 115 MB/s, while the second and third test result achieved 150 MB/s. To understand the discrepancy, we need to understand the Ext4 file system lazy initialization (ext4lazyinit) process. In short, when creating an Ext4 file system, the existing regions of the inode tables must be cleaned (overwritten with nulls, or "zeroed"). This is a time-consuming process, especially if you have a big hard drive. With ext4lazyinit, the initialization does not happen immediately when you create the Ext4 file system, but rather occurs gradually in the background. However, if you attempt to write to an inode that is not yet initialized, your write operation will need to wait until it is initialized to proceed. As such, it is likely that you will observe a performance drop during disk I/O benchmark, if the Ext4 file system is not yet fully initialized. In the example shown above, the low performance observed in the first test was caused by uninitialized inodes. In the second and third tests, since the inodes have already been initialized, these tests achieved better performance. 
+
+Again, on average we achieve 150 MB/s in write capacity, but from time to time iostat reports over 800 MB/s during peak time.
 
 ~~~~
 avg-cpu:  %user   %nice %system %iowait  %steal   %idle
