@@ -1,4 +1,5 @@
-Covering different storage options such as EBS volumes, instance-store volumes, and S3. We will also talk about RAID, NFS, EFS, distributed file systems, and benchmark tools. 
+This section covers the instance-store volumes on your EC2 instances. We introduce disk I/O observation tools such as dd and iostat. We also cover how to set up a RAID0 disk array using multiple instance-store volumes.
+
 
 **(1) Instance Store Volumes**
 
