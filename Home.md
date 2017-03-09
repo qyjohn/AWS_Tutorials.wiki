@@ -8,7 +8,8 @@ Setting up EC2 instances with SSH and RDP access. Using the AWS CLI, with a litt
 
 This section covers the instance-store volumes on your EC2 instances. We introduce disk I/O observation tools such as dd and iostat. We also cover how to set up a RAID0 disk array using multiple instance-store volumes. 
 
-[[AWS S3 101]]
+[[AWS EC2 103]]
 
-Setting up S3 buckets and upload objects to S3. Create a simple web application that can upload content (pictures) to S3, using the AWS SDK for PHP.
+This section covers the EBS volumes on your EC2 instances. We introduce shared file systems such as NFS and the EFS service. We also cover some basics on distributed file systems such as MooseFS and GlusterFS.
+
 
