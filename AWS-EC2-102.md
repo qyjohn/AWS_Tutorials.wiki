@@ -303,15 +303,17 @@ $ sudo mount /dev/md0 /mnt
 As shown in the following test results, we can achieve approximately 850 MB/s read throughput with RAID0.
 
 ~~~~
-ubuntu@ip-172-31-12-86:~$ sudo dd if=/dev/md0 of=/dev/null bs=1M
+$ sudo dd if=/dev/md0 of=/dev/null bs=1M
 76720+0 records in
 76720+0 records out
 80446750720 bytes (80 GB, 75 GiB) copied, 97.654 s, 824 MB/s
-ubuntu@ip-172-31-12-86:~$ sudo dd if=/dev/md0 of=/dev/null bs=1M
+
+$ sudo dd if=/dev/md0 of=/dev/null bs=1M
 76720+0 records in
 76720+0 records out
 80446750720 bytes (80 GB, 75 GiB) copied, 94.2401 s, 854 MB/s
-ubuntu@ip-172-31-12-86:~$ sudo dd if=/dev/md0 of=/dev/null bs=1M
+
+$ sudo dd if=/dev/md0 of=/dev/null bs=1M
 76720+0 records in
 76720+0 records out
 80446750720 bytes (80 GB, 75 GiB) copied, 94.6586 s, 850 MB/s
