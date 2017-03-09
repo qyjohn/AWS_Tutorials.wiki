@@ -343,3 +343,5 @@ In this tutorial, we introduce the instance-store volumes on your EC2 instances.
 As you homework, you will need to launch multiple EC2 instances with different instance types to understand the performance difference of their instance-store volumes. You should at least test all the instance types for the C3, R3, and I2 product family. The final product will be a table with the EC2 instance type, single disk read and write throughput observed (averaged value of at least 3 tests), RAID0 disk array (of all instance-store volumes on the EC2 instance) read and write throughput observed (averaged value of at least 3 tests).
 
 Please remember to terminate all EC2 instances when you are done with your exercise.
+
+If you still have time, you should google for Ext4 file system lazy initialization, as well as the difference between sequential I/O and random I/O. Also, use [IOZone](http://www.iozone.org/) to carry out some benchmark and compare the results with dd.
