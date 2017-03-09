@@ -316,11 +316,21 @@ ubuntu@ip-172-31-12-86:~$ sudo dd if=/dev/md0 of=/dev/null bs=1M
 80446750720 bytes (80 GB, 75 GiB) copied, 94.6586 s, 850 MB/s
 ~~~~
 
-As shown in the following test results, we can achieve approximately write throughput with RAID0.
+As shown in the following test results, we can achieve approximately 260 MB/s write throughput with RAID0.
 
 ~~~~
-ubuntu@ip-172-31-12-86:~$ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=40000 oflag=direct 
+$ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=40000 oflag=direct
 40000+0 records in
 40000+0 records out
-41943040000 bytes (42 GB, 39 GiB) copied, 159.914 s, 262 MB/s
+41943040000 bytes (42 GB, 39 GiB) copied, 164.849 s, 254 MB/s
+
+$ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=40000 oflag=direct
+40000+0 records in
+40000+0 records out
+41943040000 bytes (42 GB, 39 GiB) copied, 160.171 s, 262 MB/s
+
+$ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=40000 oflag=direct
+40000+0 records in
+40000+0 records out
+41943040000 bytes (42 GB, 39 GiB) copied, 159.563 s, 263 MB/s
 ~~~~
