@@ -5,6 +5,8 @@ This section covers the instance-store volumes on your EC2 instances. We introdu
 
 If we look at the metrics of the different instance types, we notice that some instance types have "SSD Storage" while some other instance types have "EBS Only". Here the "SSD Storage" refers to the instance-store volumes, which are also called ephemeral volumes. An EC2 instance might have more than one instance-store volumes, depending on the instance type. The storage is located on disks that are physically attached to the host computer. Instance store volumes are ideal for temporary storage of information that changes frequently, such as buffers, caches, scratch data, and other temporary content.
 
+It is important to remember that if you stop / start your EC2 instance, the content on your instance-store volumes will be lost.
+
 * [EC2 Instance Types](https://aws.amazon.com/ec2/instance-types/)
 * [Amazon EC2 Instance Store](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html)
 
