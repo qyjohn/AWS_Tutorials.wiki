@@ -97,7 +97,17 @@ Block devices:
 254 mdp
 ~~~~
 
-**(2) Observing Disk I/O**
+**(2) EBS Volume**
+
+Instance-store volumes provides temporal storage for application, which will be lost after a stop / start operation, or when the EC2 instance is terminated. If you want your data to be persistent after stop / start operations, or after the EC2 instance is terminated, you will need to use the Elastic Block Store (EBS). EBS provides persistent block storage volumes for use with EC2 instances. Each EBS volume is automatically replicated within its Availability Zone to protect you from component failure, offering high availability and durability.
+
+EBS volumes persist independently from the running life of an EC2 instance. After a volume is attached to an instance, you can use it like any other physical hard drive. 
+
+Please read the following AWS documentation to understand the basic concepts related to EBS, as well as how to use EBS volumes:
+
+* [Amazon EBS Volumes](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumes.html)
+
+**(3) Observing Disk I/O**
 
 In Linux, people usually observe disk I/O activities using iostat, which is included in the sysstat package.
 
@@ -189,7 +199,7 @@ xvdb              0.00         0.00         0.00          0          0
 xvdc              0.00         0.00         0.00          0          0
 ~~~~
 
-**(3) Disk I/O Characteristics of Instance Store Volumes**
+**(4) Disk I/O Characteristics of Instance Store Volumes**
 
 Now we have some rough idea about how to use the dd program to drive disk I/O, and how to use iostat to observe disk I/O. Let's do some experiments to see how your instance-store volumes performs. We will do this test on /dev/xvdb, which is your first instance-store volume.
 
@@ -271,7 +281,7 @@ xvdb            702.00         4.00     87040.00          4      87040
 xvdc              0.00         0.00         0.00          0          0
 ~~~~
 
-**(4) Disk Array with RAID0**
+**(5) Disk Array with RAID0**
 
 When you have two instance-store volumes of the same size, you can create a RAID0 disk array that is twice as big. The benefit of using RAID0 is that when you perform disk I/O the I/O can be done on two disks in parallel, which significantly improves disk I/O performance. 
 
@@ -340,9 +350,9 @@ $ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=40000 oflag=direct
 41943040000 bytes (42 GB, 39 GiB) copied, 159.563 s, 263 MB/s
 ~~~~
 
-**(5) Summary and Homework**
+**(6) Summary and Homework**
 
-In this tutorial, we introduce the instance-store volumes on your EC2 instances. We learn how to observe disk I/O activities using dd and iostat. We also learn how to set up a RAID0 disk array using multiple instance-store volumes.
+In this tutorial, we introduce the instance-store volumes EBS volumes. We learn how to observe disk I/O activities using dd and iostat. We also learn how to set up a RAID0 disk array using multiple instance-store volumes.
 
 As you homework, you will need to do the following:
 
