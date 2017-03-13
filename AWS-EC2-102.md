@@ -107,6 +107,8 @@ Please read the following AWS documentation to understand the basic concepts rel
 
 * [Amazon EBS Volumes](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumes.html)
 
+As an exercise, you should create a couple of EBS volumes, attach them to (and detach from) an EC2 instance, and observe the behavior using the "lsblk" command. Also, you should look into your /var/log/syslog and /var/log/kern.log to see what information was written to these log files. 
+
 **(3) Observing Disk I/O**
 
 In Linux, people usually observe disk I/O activities using iostat, which is included in the sysstat package.
@@ -352,13 +354,15 @@ $ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=40000 oflag=direct
 
 **(6) Summary and Homework**
 
-In this tutorial, we introduce the instance-store volumes EBS volumes. We learn how to observe disk I/O activities using dd and iostat. We also learn how to set up a RAID0 disk array using multiple instance-store volumes.
+In this tutorial, we introduce instance-store volumes and EBS volumes. We learn how to observe disk I/O activities using dd and iostat. We also learn how to set up a RAID0 disk array using multiple instance-store volumes.
 
 As you homework, you will need to do the following:
 
 (1) Launch multiple EC2 instances with different instance types to understand the performance difference of their instance-store volumes. You should at least test all the instance types for the C3, R3, and I2 product family. The final product will be a table with the EC2 instance type, single disk read and write throughput observed (averaged value of at least 3 tests), RAID0 disk array (of all instance-store volumes on the EC2 instance) read and write throughput observed (averaged value of at least 3 tests).
 
 (2) Launch an EC2 instance with multiple instance-store volumes, use user-data to create a RAID0 disk array, format the disk array using Ext4 file system, and mount the disk array to /data.
+
+(3) Create a big EBS volume (like 1 TB) and attach it to an EC2 instance. Change the instance type, as well as the "EBS Optimized" option, then run the dd and iostat commands to observe its performance. Create a table with the mappings between EC2 instance type and observed throughput.
 
 Please remember to terminate all EC2 instances when you are done with your exercise.
 
