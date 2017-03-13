@@ -6,7 +6,7 @@ Setting up EC2 instances with SSH and RDP access. Using the AWS CLI, with a litt
 
 [[AWS EC2 102]]
 
-This section covers the instance-store volumes on your EC2 instances. We introduce disk I/O observation tools such as dd and iostat. We also cover how to set up a RAID0 disk array using multiple instance-store volumes. 
+This section covers instance-store volumes and EBS volumes. We introduce disk I/O observation tools such as dd and iostat. We also cover how to set up a RAID0 disk array using multiple instance-store volumes. 
 
 [[AWS EC2 103]]
 
