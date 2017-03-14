@@ -72,11 +72,11 @@ Export list for localhost:
 /nfs_share 172.31.0.0/16
 ~~~~
 
-Now we will try to mount the NFS shared folder to another mounting point on the same EC2 instance. Please replace 172.31.15.51 with the real private IP address of your NFS server. As you can see, under /nfs_mount you see the same content as in /nfs_share. 
+Now we will try to mount the NFS shared folder to another mounting point on the same EC2 instance. Please replace 172.31.13.51 with the real private IP address of your NFS server. As you can see, under /nfs_mount you see the same content as in /nfs_share. This proves that the NFS server is working.
 
 ~~~~
 $ sudo mkdir /nfs_mount
-$ sudo mount 172.31.15.15:/nfs_share /nfs_mount
+$ sudo mount 172.31.13.15:/nfs_share /nfs_mount
 $ cd /nfs_mount
 $ ls
 lost+found  test
@@ -93,6 +93,21 @@ tmpfs                    100M     0  100M   0% /run/user/1000
 /dev/xvdb                 50G   52M   47G   1% /nfs_share
 172.31.13.51:/nfs_share   50G   52M   47G   1% /nfs_mount
 ~~~~
+
+Now we launch two more EC2 instances acting as the NFS client. SSH into these EC2 instances and run the following commands to mount the NFS shared folder.  As you can see, under /nfs_mount you see the same content as in /nfs_share. This proves that the NFS server is working.
+
+~~~~
+$ sudo apt-get update
+$ sudo apt-get install nfs-common
+$ sudo mkdir /nfs_mount
+$ sudo mount 172.31.13.51:/nfs_share /nfs_mount
+
+$ cd /nfs_mount/
+$ ls
+lost+found  test
+~~~~
+
+At this point, you should try to use the dd command to read from a big file, and write to a big file, over the NFS connection, to see how the performance is. Compare the test results with the performance of the reading/writing from/to the same local folder (/nfs_share) on the NFS server. Also, change the instance types for the NFS server and the NFS client to understand the performance impacts of different instance types. 
 
 **(2) EFS**
 
