@@ -94,6 +94,8 @@ tmpfs                    100M     0  100M   0% /run/user/1000
 172.31.13.51:/nfs_share   50G   52M   47G   1% /nfs_mount
 ~~~~
 
+* STEP 1 - Launch two EC2 instance with Ubuntu 16.04 as the NFS client
+
 Now we launch two more EC2 instances acting as the NFS client. SSH into these EC2 instances and run the following commands to mount the NFS shared folder.  As you can see, under /nfs_mount you see the same content as in /nfs_share. This proves that the NFS server is working.
 
 ~~~~
