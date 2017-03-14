@@ -4,7 +4,7 @@ This section covers the various shared storage options such as NFS, EFS, distrib
 
 Network File System ([NFS](https://en.wikipedia.org/wiki/Network_File_System)) is a distributed file system protocol originally developed by Sun Microsystems in 1984, allowing a user on a client computer to access files over a computer network much like local storage is accessed. It is a highly matured technology. Most of the system administrators with a Unix/Linux background are quite familiar with it.
 
-In this exercise, we will learn how to setup NFS on Ubuntu 16.04. The experiment setup includes an EC2 instance running the NFS server, and two EC2 instances as NFS clients. 
+In this exercise, we will learn how to setup NFS on Ubuntu 16.04. The experiment setup includes an EC2 instance running the NFS server, and two EC2 instances as NFS clients. To make things simple, we use the same security group on all these EC2 instances, allowing all network traffic among EC2 instances using the same security group. 
 
 * STEP 1 - Launch an EC2 instance with Ubuntu 16.04, with an additional EBS volume as the NFS server.
 
@@ -94,7 +94,7 @@ tmpfs                    100M     0  100M   0% /run/user/1000
 172.31.13.51:/nfs_share   50G   52M   47G   1% /nfs_mount
 ~~~~
 
-* STEP 1 - Launch two EC2 instance with Ubuntu 16.04 as the NFS client
+* STEP 2 - Launch two EC2 instance with Ubuntu 16.04 as the NFS client
 
 Now we launch two more EC2 instances acting as the NFS client. SSH into these EC2 instances and run the following commands to mount the NFS shared folder.  As you can see, under /nfs_mount you see the same content as in /nfs_share. This proves that the NFS server is working.
 
@@ -110,6 +110,47 @@ lost+found  test
 ~~~~
 
 At this point, you should try to use the dd command to read from a big file, and write to a big file, over the NFS connection, to see how the performance is. Compare the test results with the performance of the reading/writing from/to the same local folder (/nfs_share) on the NFS server. Also, change the instance types for the NFS server and the NFS client to understand the performance impacts of different instance types. 
+
+* STEP 3 - Other Considerations
+
+Instead of allowing all traffic between your EC2 instances, you might want to allow only NFS traffic between them. This is going to be tricky because the NFS protocol depends on a collection of ports to work. On your NFS server, run the following command to see what ports are being used. As you can see, you will need to open port 111 for both TCP and UDP (portmapper), port 2049 for both TCP and UDP (nfs), and there are some dynamic ports for both TCP and UDP (mountd, nlockmanager, and status). This makes it difficult to maintain an NFS server with stringent firewall requirements.
+
+Running an NFS server also creates a single point of failure in the system. 
+
+~~~~
+$ rpcinfo -p
+   program vers proto   port  service
+    100000    4   tcp    111  portmapper
+    100000    3   tcp    111  portmapper
+    100000    2   tcp    111  portmapper
+    100000    4   udp    111  portmapper
+    100000    3   udp    111  portmapper
+    100000    2   udp    111  portmapper
+    100005    1   udp  59115  mountd
+    100005    1   tcp  42101  mountd
+    100005    2   udp  43226  mountd
+    100005    2   tcp  57476  mountd
+    100005    3   udp  48633  mountd
+    100005    3   tcp  40737  mountd
+    100003    2   tcp   2049  nfs
+    100003    3   tcp   2049  nfs
+    100003    4   tcp   2049  nfs
+    100227    2   tcp   2049
+    100227    3   tcp   2049
+    100003    2   udp   2049  nfs
+    100003    3   udp   2049  nfs
+    100003    4   udp   2049  nfs
+    100227    2   udp   2049
+    100227    3   udp   2049
+    100021    1   udp  46383  nlockmgr
+    100021    3   udp  46383  nlockmgr
+    100021    4   udp  46383  nlockmgr
+    100021    1   tcp  35596  nlockmgr
+    100021    3   tcp  35596  nlockmgr
+    100021    4   tcp  35596  nlockmgr
+    100024    1   udp  35448  status
+    100024    1   tcp  33858  status
+~~~~
 
 **(2) EFS**
 
