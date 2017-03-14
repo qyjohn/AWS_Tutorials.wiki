@@ -72,11 +72,11 @@ Export list for localhost:
 /nfs_share 172.31.0.0/16
 ~~~~
 
-Now we will try to mount the NFS shared folder to another mounting point on the same EC2 instance. Please replace 172.31.xx.xx with the real private IP address of your NFS server. As you can see, under /nfs_mount you see the same content as in /nfs_share. 
+Now we will try to mount the NFS shared folder to another mounting point on the same EC2 instance. Please replace 172.31.15.51 with the real private IP address of your NFS server. As you can see, under /nfs_mount you see the same content as in /nfs_share. 
 
 ~~~~
 $ sudo mkdir /nfs_mount
-$ sudo mount 172.31.xx.xx:/nfs_share /nfs_mount
+$ sudo mount 172.31.15.15:/nfs_share /nfs_mount
 $ cd /nfs_mount
 $ ls
 lost+found  test
