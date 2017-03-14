@@ -352,6 +352,10 @@ $ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=40000 oflag=direct
 41943040000 bytes (42 GB, 39 GiB) copied, 159.563 s, 263 MB/s
 ~~~~
 
+Extended reading:
+
+* [RAID](https://en.wikipedia.org/wiki/RAID)
+
 **(6) Summary and Homework**
 
 In this tutorial, we introduce instance-store volumes and EBS volumes. We learn how to observe disk I/O activities using dd and iostat. We also learn how to set up a RAID0 disk array using multiple instance-store volumes.
