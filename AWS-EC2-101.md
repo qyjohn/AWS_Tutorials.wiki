@@ -13,21 +13,7 @@ Launch EC2 instances with various AMI's, and connect to the EC2 instances via ei
 
 Remember to terminate your EC2 instance when you are done with each experiment.
 
-**(2) Getting Started with LAMP**
-
-First of all, we do the following experiments with Amazon Linux:
-
-* [Installing a LAMP Web Server on Amazon Linux](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/install-LAMP.html)
-* [Hosting a WordPress Blog with Amazon Linux](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hosting-wordpress.html)
-* [Configure Apache Web Server on Amazon Linux to use SSL/TLS](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/SSL-on-an-instance.html)
-
-Then, we do the same on Ubuntu 14.04. When you finish this exercise, please do the same with Ubuntu 16.04. 
-
-* [How To Install LAMP Stack on Ubuntu 14.04 on AWS EC2](https://franciskim.co/how-to-install-lamp-stack-on-ubuntu-14-04-on-aws-ec2/)
-
-Remember to terminate your EC2 instance when you are done with each experiment.
-
-**(3) Understand User Data and Metadata**
+**(2) Understand User Data and Metadata**
 
 Now, go through the following tutorials to understand metadata and user data. Please use a t2.micro instance with an Amazon Linux AMI for this exercise.
 
@@ -36,7 +22,7 @@ Now, go through the following tutorials to understand metadata and user data. Pl
 
 Remember to terminate your EC2 instance when you are done with each experiment.
 
-**(4) Using the AWS CLI**
+**(3) Using the AWS CLI**
 
 Starting from this step, we will be using Ubuntu 16.04 for the majority of our experiments. Launch a t2.micro instance with Ubuntu Server 16.04 LTS AMI. SSH into the EC2 instance and do the following:
 
@@ -98,7 +84,7 @@ Create an AMI from the running instance, then launch a new instance with the new
 
 Now, write two bash scripts to create an AMI for an EC2 instance, then launch a new EC2 instance from the newly created AMI. The bash script should be running inside the EC2 instance from which we are creating the AMI. The first bash script should use a loop of describe-images to wait for the AMI to become available. The second bash script should use the wait command to wait for the AMI to become available.
 
-**(5) Using IAM Role**
+**(4) Using IAM Role**
 
 Run the following commands in your EC2 instance, you will notice a hidden folder called ".aws". In this folder, your AWS credentials (access key and secrete key) are stored in a text file, in clear text. This is a security concern, because if a person has SSH access to the EC2 instance then he/she can easily copy your AWS credentials away. If you create an AMI and share your AMI with others, you might leak your AWS credentials without knowing that. 
 
@@ -177,7 +163,7 @@ $ curl http://169.254.169.254/latest/meta-data/iam/security-credentials/
 $ curl http://169.254.169.254/latest/meta-data/iam/security-credentials/[Name of the IAM Role]
 ~~~~
 
-**(6) Some Python**
+**(5) Some Python**
 
 Now we will use Python to interact with the EC2 service. It is OK if you have no idea about what Python is. We will learn this slowly.
 
@@ -315,7 +301,7 @@ print_instances(response)
 
 Run this code again, and you will see everything that happens in the botocore layer. 
 
-**(7) Some Java**
+**(6) Some Java**
 
 Now we will use Java to interact with the EC2 service. Again, it is OK if you have no idea about what Java is. We will learn this slowly.
 
@@ -503,7 +489,7 @@ Also, you should start learning how to read Java docs:
 
 * [AWS SDK for Java API Reference](http://docs.aws.amazon.com/AWSJavaSDK/latest/javadoc/index.html)
 
-**(8) Summary and Homework**
+**(7) Summary and Homework**
 
 In this tutorial, we learn some basic skill on how to use the AWS EC2 service using the AWS EC2 Console, the AWS CLI, the AWS SDK for Python (boto3), and the AWS SDK for Java. As you can see, once you know how to do all these they are in fact quite simple! 
 
