@@ -162,6 +162,8 @@ In your AWS console, switch to the us-west-2 (Oregon) region, follow this tutori
 
 From your EC2 instance, use dd and iostat to observe the read and write performance of your EFS file system. Compare the results with your self-managed NFS server.
 
+* [Amazon EFS Performance](http://docs.aws.amazon.com/efs/latest/ug/performance.html)
+
 **(3) Distributed File System**
 
 In High Performance Computing (HPC) use cases, there is a need to provide a shared storage with both large capacity and high throughput. This is usually achieved by setting up a distributed file system using the local storage volumes available on all computing nodes. Some of the commonly used distributed file systems in the HPC community include GlusterFS, MooseFS, and XtreemFS (relatively old). 
