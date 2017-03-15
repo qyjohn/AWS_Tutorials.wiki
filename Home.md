@@ -12,4 +12,9 @@ This section covers instance-store volumes and EBS volumes. We introduce disk I/
 
 This section covers shared file systems such as NFS and the EFS service. We also cover some basics on distributed file systems such as MooseFS and GlusterFS.
 
+[[AWS S3 101]]
+
+This section covers the basic usage of S3. You will interact with S3 using the AWS console, AWS CLI, and the AWS SDK for PHP.
+
+
 
