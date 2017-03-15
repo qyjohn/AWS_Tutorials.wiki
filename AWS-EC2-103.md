@@ -109,13 +109,11 @@ $ ls
 lost+found  test
 ~~~~
 
-At this point, you should try to use the dd command to read from a big file, and write to a big file, over the NFS connection, to see how the performance is. Compare the test results with the performance of the reading/writing from/to the same local folder (/nfs_share) on the NFS server. Also, change the instance types for the NFS server and the NFS client to understand the performance impacts of different instance types. 
+At this point, you should try to use the dd command to read from a big file, and write to a big file, over the NFS connection, to see how the performance is using iostat. Compare the test results with the performance of the reading/writing from/to the same local folder (/nfs_share) on the NFS server. Also, change the instance types for the NFS server and the NFS client to understand the performance impacts of different instance types. 
 
 * STEP 3 - Other Considerations
 
 Instead of allowing all traffic between your EC2 instances, you might want to allow only NFS traffic between them. This is going to be tricky because the NFS protocol depends on a collection of ports to work. On your NFS server, run the following command to see what ports are being used. As you can see, you will need to open port 111 for both TCP and UDP (portmapper), port 2049 for both TCP and UDP (nfs), and there are some dynamic ports for both TCP and UDP (mountd, nlockmanager, and status). This makes it difficult to maintain an NFS server with stringent firewall requirements.
-
-Running an NFS server also creates a single point of failure in the system. 
 
 ~~~~
 $ rpcinfo -p
@@ -152,7 +150,27 @@ $ rpcinfo -p
     100024    1   tcp  33858  status
 ~~~~
 
+Running an NFS server also creates a single point of failure in the system. According to AWS's best practice, the #1 design principle is "everything fails, all the time". The EC2 instance running the NFS server, as well as the EBS volume to host the shared data, can fail at any time. As such, hosting your own NFS server is not a highly available solution.
+
 **(2) EFS**
+
+AWS offers an NFS-compatible solution, which is EFS. The EFS service, at the time we prepare this tutorial, is only available in the eu-west-1 (Ireland), us-east-1 (N. Virginia), us-east-2 (Ohio) and us-west-2 (Oregon) regions.
+
+In your AWS console, switch to the us-west-2 (Oregon) region, follow this tutorial to create an EFS file system. On the EFS file system, use a new security group with only one inbound rule, allowing TCP access to port 2049 from the CIDR range of your VPC. Then, launch an EC2 instance running Ubuntu 16.04 and mount the EFS file system to /efs. As you can see, using only one port to provide access simplifies the management of your security group. 
+
+* [Getting Started with Amazon EFS](http://docs.aws.amazon.com/efs/latest/ug/getting-started.html)
+
+From your EC2 instance, use dd and iostat to observe the read and write performance of your EFS file system. Compare the results with your self-managed NFS server.
 
 **(3) Distributed File System**
 
+In High Performance Computing (HPC) use cases, there is a need to provide a shared storage with both large capacity and high throughput. This is usually achieved by setting up a distributed file system using the local storage volumes available on all computing nodes. Some of the commonly used distributed file systems in the HPC community include GlusterFS, MooseFS, and XtreemFS (relatively old). 
+
+* [MooseFS](https://moosefs.com/index.html)
+* [Distributed File System on Amazon Linux — MooseFS](http://www.qyjohn.net/?p=3499)
+* [GlusterFS](https://www.gluster.org/)
+* [Distributed File System on Amazon Linux — GlusterFS](http://www.qyjohn.net/?p=3890)
+* [XtreemFS](http://www.xtreemfs.org/)
+* [Distributed File System on Amazon Linux — XtreemFS](http://www.qyjohn.net/?p=3968)
+
+You should pick one of the above-mentioned distributed file systems and go through the setup and configuration process yourself. Use the latest version of operating system and the latest version of the software, produce an installation and configuration document when you are done. 
