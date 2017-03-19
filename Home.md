@@ -16,5 +16,12 @@ This section covers shared file systems such as NFS and the EFS service. We also
 
 This section covers the basic usage of S3. You will interact with S3 using the AWS console, AWS CLI, and the AWS SDK for PHP.
 
+[[RDS 101 (with ElastiCache)]]
+
+This section covers the basic usage of RDS, with a focus on RDS MySQL. We will use the AWS CLI and SDK to create and terminate RDS instances. We will create users, databases, tables, records on your RDS MySQL instance using the MySQL client. We will also interact with the RDS instances using the Java (through JDBC) and PHP.
+
+As a bonus we will also learn some basic ElastiCache (MemCached) in this section.
+
+[[Scalable Web Application]]
 
 
