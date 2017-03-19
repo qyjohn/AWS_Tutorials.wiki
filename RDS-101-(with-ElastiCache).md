@@ -1,0 +1,3 @@
+This section covers the basic usage of RDS, with a focus on RDS MySQL. We will use the AWS CLI and SDK to create and terminate RDS instances. We will create users, databases, tables, records on your RDS MySQL instance using the MySQL client. We will also interact with the RDS instances using the Java (through JDBC) and PHP.
+
+As a bonus we will also learn some basic ElastiCache (MemCached) in this section.
