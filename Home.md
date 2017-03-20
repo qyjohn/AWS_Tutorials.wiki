@@ -14,7 +14,7 @@ This section covers shared file systems such as NFS and the EFS service. We also
 
 [[AWS S3 101]]
 
-This section covers the basic usage of S3. You will interact with S3 using the AWS console, AWS CLI, and the AWS SDK for PHP.
+This section covers the basic usage of S3. You will interact with S3 using the AWS console, AWS CLI, and the AWS SDK for PHP. You will build a simple web application allowing users to upload files to your S3 bucket. You will use the ELB to provide load balancing for multiple EC2 instances running the same web application.
 
 [[RDS 101 (with ElastiCache)]]
 
