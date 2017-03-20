@@ -34,11 +34,20 @@ Login to your AWS Console and navigate to the EC2 Console. Launch an EC2 instanc
 
 ~~~~
 $ sudo apt-get update
-$ sudo apt-get install apache2 php5 mysql-server php5-mysql php5-curl git
+$ sudo apt-get install git mysql-server
+$ sudo apt-get install apache2 php5 php5-mysql php5-curl
 $ cd /var
 $ sudo chown -R ubuntu:ubuntu www
 $ cd /var/www/html
 $ git clone https://github.com/qyjohn/web-demo
+~~~~
+
+If you are using Ubuntu 16.04, the software installation part is a little bit different:
+
+~~~~
+$ sudo apt-get update
+$ sudo apt-get install git mysql-server
+$ sudo apt-get install php libapache2-mod-php php-mcrypt php-mysql php-curl php-xml
 ~~~~
 
 Then we create a MySQL database and a MySQL user for our demo. Here we use “web_demo” as the database name, and “username” as the MySQL user.
