@@ -352,6 +352,8 @@ $ sudo dd if=/dev/zero of=/mnt/testfile bs=1M count=40000 oflag=direct
 41943040000 bytes (42 GB, 39 GiB) copied, 159.563 s, 263 MB/s
 ~~~~
 
+Now you have created a RAID0 device. Try to write something onto your RAID0 device. Reboot (not stop / start) your EC2 instance, then try to mount the RAID0 device to /mnt again. What do you see? Why would this happen? And how do you resolve the issue?
+
 Extended reading:
 
 * [RAID](https://en.wikipedia.org/wiki/RAID)
