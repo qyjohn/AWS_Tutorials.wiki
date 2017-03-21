@@ -362,6 +362,61 @@ Create an EC2 instance with the i2.8xlarge instance type. Experiment with the va
 
 Remember to terminate the EC2 instance when you are done with the experiments.
 
+**(7) Swap**
+
+When you run an application, your application access data in physical memory, which is usually referred to as RAM (ramdom access memory). If your application needs to access data on your hard drive, the data needs to be loaded from the hard drive into memory first. From time to time, your applications might require more memory than the amount of memory available on the system. This can be achieved by swapping. In short, modern operating systems use a technique call paging to store data from memory to disk, and load data from disk to memory. When the system needs more memory resources and the memory is full, inactive pages in memory are moved to the swap space, making space for the active pages. With this approach, applications can allocate more memory than the amount of physical memory available on the system. This makes it easier for developers to write applications. However, since disk access is far slower than memory access, there is a performance panalty in doing this. 
+
+While swap space can help machines with a small amount of RAM, it should not be considered a replacement for more RAM. Swap space can be a dedicated swap partition (recommended), a swap file, or a combination of swap partitions and swap files. In the old days, the best practice says "swap should equal 2x physical RAM for up to 2 GB of physical RAM, and then an additional 1x physical RAM for any amount above 2 GB, but never less than 32 MB". 
+
+On EC2 instances, we do not enable swap by default. The main reason is that if you need to access more memory, you can simply upgrade to a bigger instance type. However, there are still people who wants to enable swap on their EC2 instance.
+
+On Ubuntu, you can check the amount of swap using the "free" command. For example, the following command shows that I do not have any swap:
+
+~~~~
+$ free
+              total        used        free      shared  buff/cache   available
+Mem:       15664208      130480    15211008        8812      322720    15390900
+Swap:             0           0           0
+~~~~
+
+I am running an EC2 instance using the r3.large instance type, with 1 x 30 GB SSD instance store volume. I want to use the space on the instance-store volume as swap. This can be achieve by creating the swap space using [mkswap](https://linux.die.net/man/8/mkswap), then enable the swap space using [swapon](https://linux.die.net/man/8/swapon).
+
+~~~~
+$ lsblk
+NAME    MAJ:MIN RM SIZE RO TYPE MOUNTPOINT
+xvda    202:0    0   8G  0 disk 
+└─xvda1 202:1    0   8G  0 part /
+xvdb    202:16   0  30G  0 disk 
+
+$ sudo mkswap /dev/xvdb
+Setting up swapspace version 1, size = 30 GiB (32212250624 bytes)
+no label, UUID=76d9a197-5d4b-4040-a5e1-91ac8f4a7aa3
+
+$ sudo swapon /dev/xvdb
+$ sudo swapon
+NAME      TYPE      SIZE USED PRIO
+/dev/xvdb partition  30G   0B   -1
+
+$ free
+              total        used        free      shared  buff/cache   available
+Mem:       15664208       82964    15251672        8812      329572    15438216
+Swap:      31457276           0    31457276
+~~~~
+
+If for any reason you need to disable the swap, you can do a [swapoff](https://linux.die.net/man/8/swapoff). As you can see, swapon and swapoff, they are quite easy to remember.
+
+~~~~
+$ sudo swapoff /dev/xvdb
+$ free
+              total        used        free      shared  buff/cache   available
+Mem:       15664208       74452    15260104        8812      329652    15446692
+Swap:             0           0           0
+~~~~
+
+Apart from the free command, there are some other ways to observe memory and swap consumption on your operating system. We recommend that you give a try to the utilities described in the following article. Think about how you can take advantages of these utilities for things other than monitoring memory and swap usage. 
+
+* [8 Useful Commands to Monitor Swap Space Usage in Linux](http://www.tecmint.com/commands-to-monitor-swap-space-usage-in-linux/)
+
 **(6) Summary and Homework**
 
 In this tutorial, we introduce instance-store volumes and EBS volumes. We learn how to observe disk I/O activities using dd and iostat. We also learn how to set up a RAID0 disk array using multiple instance-store volumes.
@@ -373,6 +428,8 @@ As you homework, you will need to do the following:
 (2) Launch an EC2 instance with multiple instance-store volumes, use user-data to create a RAID0 disk array, format the disk array using Ext4 file system, and mount the disk array to /data.
 
 (3) Create a big EBS volume (like 1 TB) and attach it to an EC2 instance. Change the instance type, as well as the "EBS Optimized" option, then run the dd and iostat commands to observe its performance. Create a table with the mappings between EC2 instance type and observed throughput.
+
+(4) Launch an EC2 instance with an instance-store volume, and use the instance-store volume as swap. Do something (whatever it is) so that you can observe swap usage on using the utilities we described here. Write down your observations on when swapping occurs and  when swapping disappears. You might want to read this article on [swappiness](http://askubuntu.com/questions/103915/how-do-i-configure-swappiness) for more information.
 
 Please remember to terminate all EC2 instances when you are done with your exercise.
 
