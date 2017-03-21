@@ -358,7 +358,9 @@ Extended reading:
 
 * [RAID](https://en.wikipedia.org/wiki/RAID)
 
-Create an EC2 instance with the i2.8xlarge instance type. Experiment with the various RAID configurations. Compare the disk I/O performance and storage capacity of these different options. Remember to terminate the EC2 instance when you are done with the experiments.
+Create an EC2 instance with the i2.8xlarge instance type. Experiment with the various RAID configurations (RAID0, RAID1, RAID5, RAID10, etc). Compare the disk I/O performance and storage capacity of these different options. During this process, take notes on the minimum requirements (the number of disks), as well as how many disks can be lost before you lose data, for each configuration. 
+
+Remember to terminate the EC2 instance when you are done with the experiments.
 
 **(6) Summary and Homework**
 
