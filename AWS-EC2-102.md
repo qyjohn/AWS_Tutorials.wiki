@@ -356,6 +356,8 @@ Extended reading:
 
 * [RAID](https://en.wikipedia.org/wiki/RAID)
 
+Create an EC2 instance with the i2.8xlarge instance type. Experiment with the various RAID configurations. Compare the disk I/O performance and storage capacity of these different options. Remember to terminate the EC2 instance when you are done with the experiments.
+
 **(6) Summary and Homework**
 
 In this tutorial, we introduce instance-store volumes and EBS volumes. We learn how to observe disk I/O activities using dd and iostat. We also learn how to set up a RAID0 disk array using multiple instance-store volumes.
