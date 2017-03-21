@@ -362,7 +362,7 @@ Create an EC2 instance with the i2.8xlarge instance type. Experiment with the va
 
 Remember to terminate the EC2 instance when you are done with the experiments.
 
-**(7) Swap**
+**(6) Swap**
 
 When you run an application, your application access data in physical memory, which is usually referred to as RAM (ramdom access memory). If your application needs to access data on your hard drive, the data needs to be loaded from the hard drive into memory first. From time to time, your applications might require more memory than the amount of memory available on the system. This can be achieved by swapping. In short, modern operating systems use a technique call paging to store data from memory to disk, and load data from disk to memory. When the system needs more memory resources and the memory is full, inactive pages in memory are moved to the swap space, making space for the active pages. With this approach, applications can allocate more memory than the amount of physical memory available on the system. This makes it easier for developers to write applications. However, since disk access is far slower than memory access, there is a performance panalty in doing this. 
 
@@ -417,7 +417,7 @@ Apart from the free command, there are some other ways to observe memory and swa
 
 * [8 Useful Commands to Monitor Swap Space Usage in Linux](http://www.tecmint.com/commands-to-monitor-swap-space-usage-in-linux/)
 
-**(6) Summary and Homework**
+**(7) Summary and Homework**
 
 In this tutorial, we introduce instance-store volumes and EBS volumes. We learn how to observe disk I/O activities using dd and iostat. We also learn how to set up a RAID0 disk array using multiple instance-store volumes.
 
