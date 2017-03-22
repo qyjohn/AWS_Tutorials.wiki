@@ -52,7 +52,7 @@ $ ls
 lost+found  test
 ~~~~
 
-Edit /etc/exportfs (with sudo) using your favorite editor and add the following line to the file. It should be noted that 172.31.0.0.0/16 is the CIDR range of your VPC. If the CIDR range of your VPC is different, please use the actual value. Here we are exporting the /nfs_share folder so that any EC2 instances in your VPC can use it.
+Edit /etc/exports (with sudo) using your favorite editor and add the following line to the file. It should be noted that 172.31.0.0.0/16 is the CIDR range of your VPC. If the CIDR range of your VPC is different, please use the actual value. Here we are exporting the /nfs_share folder so that any EC2 instances in your VPC can use it.
 
 ~~~~
 /nfs_share 172.31.0.0/16(rw,fsid=0,insecure,no_subtree_check,async)
