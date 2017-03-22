@@ -260,7 +260,7 @@ If you are not familiar with MySQL, we recommend that you go through the followi
 
 * [MySQL by Examples for Beginners](https://www.ntu.edu.sg/home/ehchua/programming/sql/MySQL_Beginner.html)
 
-**(2) Connect to a Remote MySQL Server***
+**(2) Connect to a Remote MySQL Server**
 
 Launch another EC2 instance with Ubuntu 16.04. SSH into the EC2 instance and install the standard MySQL client:
 
@@ -354,4 +354,16 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 
 mysql> 
 ~~~~
+
+**(3) Launch an RDS MySQL Instance**
+
+As you can see from the many options in your MySQL server configuration file, managing a MySQL server can be quite a complicate job. From now on, we do not want to manage our own MySQL servers. We will use the RDS MySQL service instead.
+
+Terminate the EC2 instance running your MySQL server. Keep the EC2 instance running your MySQL client. Launch an RDS MySQL instance and connect to it from the MySQL client. You will probably need the following AWS documentation to get started. 
+
+* [Creating a DB Instance Running MySQL](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateInstance.html)
+
+* [Connecting to a DB Instance Running MySQL](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ConnectToInstance.html)
+
+Now you have an RDS MySQL instance and you are able to connect to it using the standard MySQL client. Try to create a new database with a couple of tables, do some INSERT, UPDATE, DELETE. 
 
