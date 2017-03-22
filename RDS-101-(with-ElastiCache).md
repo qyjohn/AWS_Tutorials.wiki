@@ -167,7 +167,7 @@ mysql> SELECT * FROM users;
 3 rows in set (0.00 sec)
 ~~~~
 
-USE DELETE FROM to delete records in your table:
+Use DELETE FROM to delete records in your table:
 
 ~~~~
 mysql> DELETE FROM users WHERE id=5;
@@ -376,5 +376,11 @@ Terminate the EC2 instance running your MySQL server. Keep the EC2 instance runn
 
 * [Connecting to a DB Instance Running MySQL](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ConnectToInstance.html)
 
-Now you have an RDS MySQL instance and you are able to connect to it using the standard MySQL client. Try to create a new database with a couple of tables, do some INSERT, UPDATE, DELETE. 
+Now you have an RDS MySQL instance and you are able to connect to it using the standard MySQL client. (If you are not able to connect to the RDS MySQL instance, check your security group rules.) Try to create a new database with a couple of tables, do some INSERT, UPDATE, DELETE. 
 
+At this point, you should use the AWS CLI to do the following:
+
+* [describe-db-instances](http://docs.aws.amazon.com/cli/latest/reference/rds/delete-db-instance.html)
+* [create-db-snapshort](http://docs.aws.amazon.com/cli/latest/reference/rds/create-db-snapshot.html)
+* [describe-db-snapshots](http://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-snapshots.html)
+* [restore-db-instance-from-db-snapshot](http://docs.aws.amazon.com/cli/latest/reference/rds/restore-db-instance-from-db-snapshot.html)
