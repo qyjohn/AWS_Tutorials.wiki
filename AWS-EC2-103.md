@@ -164,6 +164,8 @@ From your EC2 instance, use dd and iostat to observe the read and write performa
 
 * [Amazon EFS Performance](http://docs.aws.amazon.com/efs/latest/ug/performance.html)
 
+Assuming that you have multiple EC2 instances using the same EFS. The EC2 instances might be rebooted from time to time for various reasons. You would like to automatically mount the EFS to /mnt when the EC2 instance boots up. This can be achieve by adding an entry to your /etc/fstab. You should Learn about the basics of how /etc/fstab works, and add the entry necessary to automatically mount your EFS.
+
 **(3) Distributed File System**
 
 In High Performance Computing (HPC) use cases, there is a need to provide a shared storage with both large capacity and high throughput. This is usually achieved by setting up a distributed file system using the local storage volumes available on all computing nodes. Some of the commonly used distributed file systems in the HPC community include GlusterFS, MooseFS, and XtreemFS (relatively old). 
