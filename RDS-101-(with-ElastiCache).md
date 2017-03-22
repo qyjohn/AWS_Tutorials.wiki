@@ -384,3 +384,289 @@ At this point, you should use the AWS CLI to do the following:
 * [create-db-snapshort](http://docs.aws.amazon.com/cli/latest/reference/rds/create-db-snapshot.html)
 * [describe-db-snapshots](http://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-snapshots.html)
 * [restore-db-instance-from-db-snapshot](http://docs.aws.amazon.com/cli/latest/reference/rds/restore-db-instance-from-db-snapshot.html)
+* [delete-db-instance](http://docs.aws.amazon.com/cli/latest/reference/rds/delete-db-instance.html)
+
+**(4) AWS SDK for Java**
+
+In this section, we use the AmazonRDSClient to accomplish some basic tasks such as launching an RDS instance, listing all RDS instances in a particular region, as well as terminating a particular RDS instance. You should also take a look at the Java docs for the [AmazonRDSClient](http://docs.aws.amazon.com/AWSJavaSDK/latest/javadoc/com/amazonaws/services/rds/AmazonRDSClient.html) to get yourself familiar with the various properties and methods.
+
+First of all, we create an instance of the AmazonRDSClient:
+
+~~~~
+public class DemoRDS 
+{
+	public AmazonRDSClient client;
+
+	public DemoRDS()
+	{
+		// Create the AmazonRDSClient
+		client = new AmazonRDSClient();
+		// Set the region to ap-southeast-2
+		client.setRegion(Regions.AP_SOUTHEAST_2);
+	}
+~~~~
+
+To launch an RDS instance, you will need to create a CreateDBInstanceRequest object, then pass it to the createDBInstance() method of the AmazonRDSClient, which returns a DBInstance object. From the DBInstance object, you will be able to obtain information about the newly created RDS instance. Due to the asynchronous nature of AWS API calls, some information might not be available in the DBInstance object returned by the createDBInstance() method. For example, the DNS endpoint for the newly created RDS instance will not be available until several minutes later, therefore instance.getEndpoint() will return a null result. If you try to convert this null result into a String, you will get an exception.
+
+~~~~
+	public String launchInstance()
+	{
+		System.out.println("\n\nLAUNCH INSTANCE\n\n");
+
+		try
+		{
+			// The CreateDBInstanceRequest object
+			CreateDBInstanceRequest request = new CreateDBInstanceRequest();
+			request.setDBInstanceIdentifier("Sydney");	// RDS instance name
+			request.setDBInstanceClass("db.t2.micro");
+			request.setEngine("MySQL");		
+			request.setMultiAZ(false);
+			request.setMasterUsername("username");
+			request.setMasterUserPassword("password");
+			request.setDBName("mydb");		// database name 
+			request.setStorageType("gp2");		// standard, gp2, io1
+			request.setAllocatedStorage(10);	// in GB
+
+			// VPC security groups 
+			ArrayList list = new ArrayList();
+			list.add("sg-efcc248a");			// security group, call add() again to add more than one
+			request.setVpcSecurityGroupIds(list);
+
+			// Create the RDS instance
+			DBInstance instance = client.createDBInstance(request);
+
+			// Information about the new RDS instance
+			String identifier = instance.getDBInstanceIdentifier();
+			String status = instance.getDBInstanceStatus();
+			Endpoint endpoint = instance.getEndpoint();
+			String endpoint_url = "Endpoint URL not available yet.";
+			if (endpoint != null)
+			{
+				endpoint_url = endpoint.toString();
+			}
+
+			// Do some printing work
+			System.out.println(identifier + "\t" + status);
+			System.out.println(endpoint_url);
+
+			// Return the DB instance identifier
+			return identifier;
+		} catch (Exception e)
+		{
+			// Simple exception handling by printing out error message and stack trace
+			System.out.println(e.getMessage());
+			e.printStackTrace();
+			return "ERROR";
+		}
+	}
+~~~~
+
+To list all RDS instances, we simply call the describeDBInstances() method of the AmazonRDSClient. This method returns a list of DBInstance objects, and you need to traverse through the list to obtain information about each individual DBInstance object.
+
+~~~~
+	public void listInstances()
+	{
+		System.out.println("\n\nLIST INSTANCE\n\n");
+        	try 
+		{
+			// Describe DB instances
+			DescribeDBInstancesResult result = client.describeDBInstances();
+			
+			// Getting a list of the RDS instances
+			List instances = result.getDBInstances();
+			for (DBInstance instance : instances)
+			{
+				// Information about each RDS instance
+				String identifier = instance.getDBInstanceIdentifier();
+				String engine = instance.getEngine();
+				String status = instance.getDBInstanceStatus();
+				Endpoint endpoint = instance.getEndpoint();
+				String endpoint_url = "Endpoint URL not available yet.";
+				if (endpoint != null)
+				{
+					endpoint_url = endpoint.toString();
+				}
+
+				// Do some printing work
+				System.out.println(identifier + "\t" + engine + "\t" + status);
+				System.out.println("\t" + endpoint_url);
+			}
+	        } catch (Exception e) 
+		{
+			// Simple exception handling by printing out error message and stack trace
+			System.out.println(e.getMessage());
+			e.printStackTrace();
+		}
+	}
+~~~~
+
+To terminate an RDS instance, we need to create a DeleteDBInstanceRequest, then pass the DeleteDBInstanceRequest to the deleteDBInstance() method. In the DeleteDBInstanceRequest, you should at least specify the DB instance identifier and whether you want to skip the final snapshot for the RDS instance to be deleted. If you want to create a final snapshot, you will need to set the name of the final snapshot in the DeleteDBInstanceRequest object.
+
+~~~~
+	public void terminateInstance(String identifier)
+	{
+		System.out.println("\n\nTERMINATE INSTANCE\n\n");
+		try
+		{
+			// The DeleteDBInstanceRequest 
+			DeleteDBInstanceRequest request = new DeleteDBInstanceRequest();
+			request.setDBInstanceIdentifier(identifier);
+			request.setSkipFinalSnapshot(true);
+			
+			// Delete the RDS instance
+			DBInstance instance = client.deleteDBInstance(request);
+
+			// Information about the RDS instance being deleted
+			String status = instance.getDBInstanceStatus();
+			Endpoint endpoint = instance.getEndpoint();
+			String endpoint_url = "Endpoint URL not available yet.";
+			if (endpoint != null)
+			{
+				endpoint_url = endpoint.toString();
+			}
+
+			// Do some printing work
+			System.out.println(identifier + "\t" + status);
+			System.out.println(endpoint_url);
+		} catch (Exception e)
+		{
+			// Simple exception handling by printing out error message and stack trace
+			System.out.println(e.getMessage());
+			e.printStackTrace();
+		}
+	}
+~~~~
+
+Once you are able to make the above-mentioned code segments working, you should be able to use the AWS SDK for Java to work with the RDS service.
+
+**(5) JDBC Basics**
+
+With Java, people interact with database using JDBC (Java Database Connectivity). This is done in a 4-step approach:
+
+- loading the JDBC driver using a class loader
+- establishing a connection using DriverManager
+- working with the database
+- close the connection
+
+The JDBC drivers for MySQL, PostgreSQL, Oracle and SQL Server can be found from the following URL. You will need to put the corresponding JAR file into your CLASSPATH to make things work. In the third-party folder of our demo code, we provide a copy of MySQL Connector/J 5.1.35.
+
+- [MySQL Connector/J](http://dev.mysql.com/downloads/connector/j/)
+- [PostgreSQL JDBC Driver](https://jdbc.postgresql.org/)
+- [Oracle JDBC Driver](http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html)
+- [Microsoft JDBC Driver for SQL Server](https://msdn.microsoft.com/en-us/sqlserver/aa937724.aspx)
+
+Once you downloaded the JDBC drivers, you need to make them available in your CLASSPATH. This is discussed in your [AWS EC2 101]] tutorial.
+
+With JDBC, we connect to database using connection URL, which includes properties such as the hostname or IP address of the database server, the port number to use for the connection, the name of the database to work with, as well as username and password. For different database engines, the format of the connection URL is slightly different. The following pseudo-code provides example connection URLs for MySQL, PostgreSQL, Oracle and SQL Server. If you need a definitive guidance on constructing connection URL for a specific database engine, please refer to the following URL:
+
+- [JDBC Connection URL for MySQL](http://dev.mysql.com/doc/connector-j/en/connector-j-reference-configuration-properties.html)
+- [JDBC Connection URL for PostgreSQL](https://jdbc.postgresql.org/documentation/80/connect.html)
+- [JDBC Connection URL for Oracle](http://docs.oracle.com/cd/E11882_01/appdev.112/e13995/oracle/jdbc/OracleDriver.html)
+- [JDBC Connection URL for SQL Server](https://msdn.microsoft.com/en-us/library/ms378428(v=sql.110).aspx)
+
+~~~~
+	// MySQL
+	Class.forName("com.mysql.jdbc.Driver");
+	String jdbc_url = "jdbc:mysql://hostname/database?user=username&amp;password=password";
+	Connection conn = DriverManager.getConnection(jdbc_url);
+	
+	// PostgreSQL
+	Class.forName("org.postgresql.Driver");
+	String jdbc_url = "jdbc:postgresql://hostname/database?user=username&amp;password=password&amp;ssl=true"";
+	Connection conn = DriverManager.getConnection(jdbc_url);
+	
+	// Oracle
+	Class.forName ("oracle.jdbc.OracleDriver");
+	String jdbc_url = "jdbc:oracle:thin:@hostname:1521:orcl";
+	Connection conn = DriverManager.getConnection(jdbc_url, "username", "password");	
+	
+	// SQL Server
+	Class.forName("com.microsoft.jdbc.sqlserver.SQLServerDriver");
+	String jdbc_url = "jdbc:microsoft:sqlserver://hostname:1433;DatabaseName=database";
+	Connection conn = DriverManager.getConnection(jdbc_url, "username", "password");
+~~~~
+
+The following demo code provides an example on using MySQL Connector/J to connect to an RDS instance, then carry out some operations such as CREATE TABLE, INSERT, and SELECT in an infinite loop. The properties of the database (including hostname, database, username, password) are provided in a property file db.properties in the top level folder of the demo code.  When we run the demo code, we load these properties from an InputStream. This way we do not need to provide database credentials in the source code. (The benefit of doing this is that when your database credentials changes, you do not need to recompile your Java code. All you need to do is to update the properties in db.properties.)
+
+In this demo code we catch Exception in two levels – the first level Exception might occur when loading the property file (file does not exist, incorrect format, or required entry missing) or loading the MySQL JDBC driver (the JAR file is not in CLASSPATH), while the second level Exception might occur within the infinite loop (can not open a connection to the database, can not CREATE TABLE or execute INSERT or SELECT queries). When the first level Exception occurs, there are errors in the resource level, so we can’t move forward at all. When the second level Exception occurs, there might be things that we can fix from within the RDS instance, so we simply print out the error messages and keep on trying using the infinite loop.
+
+Below is the content of your db.properties configuration file:
+
+~~~~
+db_hostname=dns-endpoing-of-rds-instance
+db_username=username
+db_password=password
+db_database=database_name
+~~~~
+
+Below is the method needed for your JDBC test:
+
+~~~~
+	public void runJdbcTests()
+	{
+		System.out.println("\n\nJDBC TESTS\n\n");
+		try 
+		{
+			// Getting database properties from db.properties
+			Properties prop = new Properties();
+			InputStream input = new FileInputStream("db.properties");
+			prop.load(input);
+			String db_hostname = prop.getProperty("db_hostname");
+			String db_username = prop.getProperty("db_username");
+			String db_password = prop.getProperty("db_password");
+			String db_database = prop.getProperty("db_database");
+
+			// Load the MySQL JDBC driver
+			Class.forName("com.mysql.jdbc.Driver");
+			String jdbc_url = "jdbc:mysql://" + db_hostname + "/" + db_database + "?user=" + db_username + "&amp;password=" + db_password;
+
+			// Run an infinite loop 
+			Connection conn = null;
+			while (true)
+			{
+				try
+				{
+					// Create a connection using the JDBC driver
+					conn = DriverManager.getConnection(jdbc_url);
+
+					// Create the test table if not exists
+					Statement statement = conn.createStatement();
+					String sql = "CREATE TABLE IF NOT EXISTS jdbc_test (id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, content VARCHAR(80))";
+					statement.executeUpdate(sql);
+
+					// Do some INSERT
+					PreparedStatement preparedStatement = conn.prepareStatement("INSERT INTO jdbc_test (content) VALUES (?)");
+					String content = "" + UUID.randomUUID();
+					preparedStatement.setString(1, content);
+					preparedStatement.executeUpdate();
+					System.out.println("INSERT: " + content);
+
+					// Do some SELECT
+					sql = "SELECT COUNT(*) as count FROM jdbc_test";
+					ResultSet resultSet = statement.executeQuery(sql);
+					if (resultSet.next())
+					{
+						int count = resultSet.getInt("count");
+						System.out.println("Total Records: " + count);
+					}
+
+					// Close the connection
+					conn.close();
+
+					// Sleep for some time
+					Thread.sleep(20000);
+				} catch (Exception e1)
+				{
+					System.out.println(e1.getMessage());
+					e1.printStackTrace();
+				}
+			}
+		} catch (Exception e0)
+		{
+			System.out.println(e0.getMessage());
+			e0.printStackTrace();
+		}
+	}
+~~~~
+
+After creating an RDS instance and update the properties in db.properties, you can run the JDBC tests using the following command. You can stop the execution of this demo using CTRL-C.
