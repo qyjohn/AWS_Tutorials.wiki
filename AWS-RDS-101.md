@@ -546,7 +546,7 @@ With Java, people interact with database using JDBC (Java Database Connectivity)
 - working with the database
 - close the connection
 
-The JDBC drivers for MySQL, PostgreSQL, Oracle and SQL Server can be found from the following URL. You will need to put the corresponding JAR file into your CLASSPATH to make things work. In the third-party folder of our demo code, we provide a copy of MySQL Connector/J 5.1.35.
+The JDBC drivers for MySQL, PostgreSQL, Oracle and SQL Server can be found from the following URL. You will need to put the corresponding JAR file into your CLASSPATH to make things work.
 
 - [MySQL Connector/J](http://dev.mysql.com/downloads/connector/j/)
 - [PostgreSQL JDBC Driver](https://jdbc.postgresql.org/)
