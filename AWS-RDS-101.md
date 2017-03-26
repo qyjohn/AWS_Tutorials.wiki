@@ -668,3 +668,21 @@ Below is the method needed for your JDBC test:
 ~~~~
 
 After creating an RDS instance and update the properties in db.properties, you can run the JDBC tests using the following command. You can stop the execution of this demo using CTRL-C.
+
+(6) Summary and Homework
+
+In this session, we learn some basics about MySQL, how to launch an RDS MySQL instance, as well as how to use JDBC to to work with MySQL.
+
+As you homework, create an RDS MySQL instance, then create a table with the following columns:
+
+id - auto increment int
+first name - varchar(50)
+last name - varchar(50)
+city - varchar(50)
+state - varchar(50)
+country - varchar(50)
+
+Populate the table with 10 million records in the shortest time possible. Please measure the time needed to accomplish this job, as well as your runtime environment such as server (RDS MySQL) and client (Java application) configurations. You might want to refer to the following links for some ideas on first names and last names:
+
+* (https://github.com/enorvelle/NameDatabases)
+* (http://stackoverflow.com/questions/18391799/database-or-list-of-english-first-and-last-names) 
