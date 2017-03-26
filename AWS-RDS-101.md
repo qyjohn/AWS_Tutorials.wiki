@@ -669,7 +669,7 @@ Below is the method needed for your JDBC test:
 
 After creating an RDS instance and update the properties in db.properties, you can run the JDBC tests using the following command. You can stop the execution of this demo using CTRL-C.
 
-(6) Summary and Homework
+**(6) Summary and Homework**
 
 In this session, we learn some basics about MySQL, how to launch an RDS MySQL instance, as well as how to use JDBC to to work with MySQL.
 
