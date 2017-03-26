@@ -682,7 +682,18 @@ city - varchar(50)
 state - varchar(50)
 country - varchar(50)
 
-Populate the table with 10 million records in the shortest time possible. Please measure the time needed to accomplish this job, as well as your runtime environment such as server (RDS MySQL) and client (Java application) configurations. You might want to refer to the following links for some ideas on first names and last names:
+Populate the table with 100 million records in the shortest time possible. Please measure the time needed to accomplish this job, as well as your runtime environment such as server (RDS MySQL) and client (Java application) configurations. You might want to refer to the following links for some ideas on first names and last names:
 
-* (https://github.com/enorvelle/NameDatabases)
-* (http://stackoverflow.com/questions/18391799/database-or-list-of-english-first-and-last-names) 
+* https://github.com/enorvelle/NameDatabases
+* http://stackoverflow.com/questions/18391799/database-or-list-of-english-first-and-last-names
+
+Observe the CPU, disk I/O, memory consumption, and network traffic of your RDS instance. Are you hitting any of bottleneck during this process? If no, what changes you should make (on the client side) to achieve the better performance? If yes, what changes you should make (on the server side) to achieve better performance? 
+
+After you have 100 million records in your table, do a search for a particular first name or last name. How long does it take to complete the search (and how do you measure it)? Create indexes for the first name and last name columns. How long does it take to create the indexes (and how do you measure it)?
+
+Use [mysqldump](https://dev.mysql.com/doc/refman/5.7/en/mysqldump.html) to create a backup of your database and save a copy of the backup on S3. Observe the CPU, disk I/O, memory consumption, and network traffic during this process. 
+
+Use [TRUNCATE TABLE](https://dev.mysql.com/doc/refman/5.7/en/truncate-table.html) to delete all records in your table. Let's pretent that you carry out this operation by mistake and now you need your data back. Let's see if you can do a [Point-in-Time Restore](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html) to get your data back.
+
+Another option in disaster recover is to import the data from a backup version (produced by mysqldump). Launch a new RDS MySQL instance and import the data from your dumped file. Observe the CPU, disk I/O, memory consumption, and network traffic during this process. Refer to [Bulk Data Loading for InnoDB Tables](https://dev.mysql.com/doc/refman/5.5/en/optimizing-innodb-bulk-data-loading.html) to understand how to improve the performance of you data loading process. Do the tests necessary to show how you restore your database in the shortest time possible (with data to support your arguments).
+ 
