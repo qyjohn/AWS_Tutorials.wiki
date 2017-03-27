@@ -24,7 +24,11 @@ This section covers the basic usage of RDS, with a focus on RDS MySQL. We will u
 
 This section covers Memcached and ElastiCache Memcached. We use Java code to demonstrate how to use Memcached as the cache layer for MySQL. We use PHP code to demonstrate how to use Memcached for session sharing.
 
-[[107. Scalable Web Application]]
+[[107. AWS ElastiCache 02]]
+
+More on ElastiCache, this time covers Memcached cluster and Redis cluster.
+
+[[108. Scalable Web Application]]
 
 The demo application takes advantage of the various services offered by AWS such as Elastic Computer Cloud (EC2), Elastic Load Balancer (ELB), Relational Database Service (RDS), ElastiCache MemCached, Simple Storage Service (S3), Identity and Access Management (IAM), as well as CloudWatch and AutoScaling. By using AWS we are making things easier so that an engineer with a little experience with Linux can easily finish this tutorual in a couple of hours. If you are building a scalable web application on your own infrastructure or on another public cloud, the theory should be the same but the actual implementation might be somewhat different.
 
