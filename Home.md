@@ -26,7 +26,7 @@ This section covers Memcached and ElastiCache Memcached. We use Java code to dem
 
 [[107. AWS ElastiCache 02]]
 
-More on ElastiCache, this time covers Memcached cluster and Redis cluster.
+This is a minor training session with more information on ElastiCache. This time we cover Memcached cluster and Redis cluster.
 
 [[108. Scalable Web Application]]
 
