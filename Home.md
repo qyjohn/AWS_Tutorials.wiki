@@ -35,3 +35,7 @@ The demo application takes advantage of the various services offered by AWS such
 [[109. Scalable Batch Processing]]
 
 Using SQS to implement a scalable batch processing system.
+
+[[110. Review]]
+
+A quick review of what we learn.
