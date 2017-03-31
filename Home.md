@@ -36,6 +36,10 @@ The demo application takes advantage of the various services offered by AWS such
 
 Using SQS to implement a scalable batch processing system.
 
+[[110. AWS DynamoDB 01]]
+
+DynamoDB basics.
+
 [[110. Review]]
 
 A quick review of what we learn.
