@@ -40,6 +40,6 @@ Using SQS to implement a scalable batch processing system.
 
 DynamoDB basics.
 
-[[110. Review]]
+[[112. Review]]
 
 A quick review of what we learn.
