@@ -1,5 +1,9 @@
 This is a set of hands-on lab tutorials on how to get started with the various AWS services from ground zero. Here we assume that you do not have any experiences with AWS before. The goal of these tutorials is to make you an experienced AWS user, with the capability of (1) programmatically interact with the various AWS services using bash scripts, Python, Java, PHP; and (2) building large-scale batch processing and web applications on AWS.
 
+The 1xx tutorials cover some basic (core) services that most of us will use on a daily base. When you are able to work with these core services, you are able to build large-scale web applications and large scale batch processing applications.
+
+The 2xx tutorials cover some extra services. We will slowly add more service to this set of tutorials.
+
 [[101. AWS EC2 01]]
 
 Setting up EC2 instances with SSH and RDP access. Using the AWS CLI, with a little bit on AWS credentials and IAM Roles. Getting started on AWS SDK for Python (boto3) and AWS SDK for Java.
@@ -43,5 +47,3 @@ A quick review of what we learn.
 [[201. AWS DynamoDB 01]]
 
 DynamoDB basics.
-
-A quick review of what we learn.
