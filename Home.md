@@ -47,3 +47,7 @@ A quick review of what we learn.
 [[201. AWS DynamoDB 01]]
 
 DynamoDB basics.
+
+[[202. CloudTrail Log Analysis]]
+
+In this tutorial, we describe some techniques on how to perform analysis on the CloudTrail logs. 
