@@ -44,6 +44,10 @@ Using SQS to implement a scalable batch processing system.
 
 A quick review of what we learn.
 
+[[201. EMR 01 -- Large Scale Sorting]]
+
+Large scale sorting example on EMR cluster.
+
 [[201. AWS DynamoDB 01]]
 
 DynamoDB basics.
