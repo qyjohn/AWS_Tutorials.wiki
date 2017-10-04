@@ -44,7 +44,7 @@ Using SQS to implement a scalable batch processing system.
 
 A quick review of what we learn.
 
-[[201. EMR 01 -- Large Scale Sorting]]
+[[201. Large Scale Sorting on EMR]]
 
 Large scale sorting example on EMR cluster.
 
