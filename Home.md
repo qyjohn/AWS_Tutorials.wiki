@@ -52,7 +52,7 @@ DynamoDB basics.
 
 Large scale sorting example on EMR cluster.
 
-[[203. Kinesis Streams]]
+[[203. Kinesis Streams and DynamoDB Streams]]
 
 Getting started with Kinesis Streams.
 
