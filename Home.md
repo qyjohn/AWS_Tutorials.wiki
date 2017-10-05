@@ -55,7 +55,3 @@ Large scale sorting example on EMR cluster.
 [[203. Kinesis Streams and DynamoDB Streams]]
 
 Getting started with Kinesis Streams.
-
-[[202. CloudTrail Log Analysis]]
-
-In this tutorial, we describe some techniques on how to perform analysis on the CloudTrail logs. 
