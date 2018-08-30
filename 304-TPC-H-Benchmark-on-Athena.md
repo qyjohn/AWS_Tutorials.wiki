@@ -1,4 +1,9 @@
+**(1) Download and Install**
 
+
+**(2) Data Generation**
+
+**(3) Table Creation**
 
 ~~~~
 CREATE EXTERNAL TABLE PART 
