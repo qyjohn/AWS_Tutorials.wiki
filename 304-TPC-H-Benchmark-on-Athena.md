@@ -37,6 +37,18 @@ In the above-mentioned **dbgen** folder, run the following command to generate t
 ./dbgen -vf -s 1
 ~~~~
 
+After a while, you should have the following data files in the same folder:
+
+~~~~
+2018-08-29 22:39:11   24346144 customer.tbl
+2018-08-29 22:39:19  759863287 lineitem.tbl
+2018-08-29 22:39:32       2224 nation.tbl
+2018-08-29 22:39:39  171952161 orders.tbl
+2018-08-29 22:40:21   24135125 part.tbl
+2018-08-29 22:40:02  118984616 partsupp.tbl
+2018-08-29 22:40:31        389 region.tbl
+2018-08-29 22:40:38    1409184 supplier.tbl
+~~~~
 
 **(3) Table Creation**
 
@@ -80,4 +92,89 @@ CREATE EXTERNAL TABLE REGION
 (R_REGIONKEY INT, R_NAME CHAR(25), R_COMMENT VARCHAR(152))
 ROW FORMAT DELIMITED FIELDS TERMINATED BY '|'
 LOCATION 's3://<your-bucket-name>/region/';
+~~~~
+
+**(4) Queries**
+
+Query 1
+
+~~~~
+select
+l_returnflag,
+l_linestatus,
+sum(l_quantity) as sum_qty,
+sum(l_extendedprice) as sum_base_price,
+sum(l_extendedprice*(1-l_discount)) as sum_disc_price,
+sum(l_extendedprice*(1-l_discount)*(1+l_tax)) as sum_charge,
+avg(l_quantity) as avg_qty,
+avg(l_extendedprice) as avg_price,
+avg(l_discount) as avg_disc,
+count(*) as count_order
+from
+lineitem
+where
+l_shipdate <= date '1998-12-01' - interval '90' day
+group by
+l_returnflag,
+l_linestatus
+order by
+l_returnflag,
+l_linestatus;
+~~~~
+
+Query 2:
+
+~~~~
+select
+s_acctbal,
+s_name,
+n_name,
+p_partkey,
+p_mfgr,
+s_address,
+s_phone,
+s_comment
+from
+part,
+supplier,
+partsupp,
+nation,
+region
+where
+p_partkey = ps_partkey
+and s_suppkey = ps_suppkey
+and p_size = 15
+and p_type like '%BRASS'
+and s_nationkey = n_nationkey
+and n_regionkey = r_regionkey
+and r_name = 'EUROPE'
+and ps_supplycost = (
+select
+min(ps_supplycost)
+from
+partsupp, supplier,
+nation, region
+where
+p_partkey = ps_partkey
+and s_suppkey = ps_suppkey
+and s_nationkey = n_nationkey
+and n_regionkey = r_regionkey
+and r_name = 'EUROPE'
+)
+order by
+s_acctbal desc,
+n_name,
+s_name,
+p_partkey;
+~~~~
+
+Query 3:
+
+~~~~
+SELECT  L_ORDERKEY, SUM(L_EXTENDEDPRICE*(1-L_DISCOUNT)) AS REVENUE, O_ORDERDATE, O_SHIPPRIORITY
+FROM CUSTOMER, ORDERS, LINEITEM
+WHERE C_MKTSEGMENT = 'BUILDING' AND C_CUSTKEY = O_CUSTKEY AND L_ORDERKEY = O_ORDERKEY AND
+ O_ORDERDATE < date '1995-03-15' AND L_SHIPDATE > date '1995-03-15'
+GROUP BY L_ORDERKEY, O_ORDERDATE, O_SHIPPRIORITY
+ORDER BY REVENUE DESC, O_ORDERDATE;
 ~~~~
