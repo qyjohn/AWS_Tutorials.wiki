@@ -1,5 +1,39 @@
 **(1) Download and Install**
 
+Visit the [TPC website](http://www.tpc.org/tpc_documents_current_versions/current_specifications.asp) to download the TPC-H benchmark tool. You will get an email message with instructions to download a zip file.
+
+Launch an EC2 instance with Amazon Linux. Install gcc and make:
+
+~~~~
+sudo yum install gcc make
+~~~~
+
+Unzip the zip file, then go into this particular folder **dbgen**. Create a Makefile from the template.
+
+~~~~
+cp makefile.suite makefile
+~~~~
+
+Edit the above-mentioned **makefile**, with the following changes:
+
+~~~~
+CC = gcc
+DATABASE = ORACLE
+MACHINE = LINUX
+WORKLOAD = TPCH
+~~~~
+
+Compile the utility:
+
+~~~~
+make
+~~~~
+
+Run the following command to generate test data. Here 1 means generating 1 GB of test data. If you want to generate 1 TB data, use 1024 instead of 1. (Of course you need to have sufficient storage space on the EC2 instance. We recommend that you do this on an i2.8xlarge instance with 8x800 GB instance-store volumes. Create a RAID0 device out of the 8 instance-store volumes to do the work.)
+
+~~~~
+./dbgen -vf -s 1
+~~~~
 
 **(2) Data Generation**
 
