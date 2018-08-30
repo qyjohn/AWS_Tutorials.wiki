@@ -50,7 +50,24 @@ After a while, you should have the following data files in the same folder:
 2018-08-29 22:40:38    1409184 supplier.tbl
 ~~~~
 
+Use the following script (upload.sh) to upload these files to your S3 bucket:
+
+~~~~
+#!/bin/bash
+aws s3 cp $1.tbl s3://<your-bucket-name>/$1/$1.tbl
+~~~~
+
+For example:
+
+~~~~
+chmod +x upload.sh
+./upload.sh customer
+./upload.sh lineitem
+~~~~
+
 **(3) Table Creation**
+
+In Athena, use the following queries to create the necessary tables:
 
 ~~~~
 CREATE EXTERNAL TABLE PART 
