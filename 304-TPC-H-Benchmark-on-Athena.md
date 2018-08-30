@@ -29,13 +29,14 @@ Compile the utility:
 make
 ~~~~
 
-Run the following command to generate test data. Here 1 means generating 1 GB of test data. If you want to generate 1 TB data, use 1024 instead of 1. (Of course you need to have sufficient storage space on the EC2 instance. We recommend that you do this on an i2.8xlarge instance with 8x800 GB instance-store volumes. Create a RAID0 device out of the 8 instance-store volumes to do the work.)
+**(2) Data Generation**
+
+In the above-mentioned **dbgen** folder, run the following command to generate test data. Here 1 means generating 1 GB of test data. If you want to generate 1 TB data, use 1024 instead of 1. (Of course you need to have sufficient storage space on the EC2 instance. We recommend that you do this on an i2.8xlarge instance with 8x800 GB instance-store volumes. Create a RAID0 device out of the 8 instance-store volumes to do the work.)
 
 ~~~~
 ./dbgen -vf -s 1
 ~~~~
 
-**(2) Data Generation**
 
 **(3) Table Creation**
 
