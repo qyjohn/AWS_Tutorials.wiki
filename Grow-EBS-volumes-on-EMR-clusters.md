@@ -40,4 +40,22 @@ df -h
 
 If the partition is using ext2, ext3, or ext4 as the file system, you will need to replace "xfs_growfs" with "resize2fs".
 
+(4) If local disk is encrypted, use the following steps:
+
+* Resize the EBS volume
+
+./modify-ebs.sh $region $volume_id $size
+
+* Resize the partition
+
+sudo growpart /dev/xvdb 2
+
+* Resize the encrypted layer (LUKS volume)
+
+sudo cryptsetup resize /dev/mapper/xvdb2
+
+* Resize XFS
+
+sudo xfs_growfs -d /mnt
+
 This procedure has been tested on an EMR 5.6.0 with c4.2xlarge instances. 
