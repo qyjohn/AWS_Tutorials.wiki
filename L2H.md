@@ -32,6 +32,20 @@ ServerAliveInterval 300
 
 ## (3) Setup Apache, MySQL and PHP
 
+Once we SSH into the EC2 instance running Ubuntu 18.04, we install and configure Apache, MySQL and PHP. First of all, let's update the software repository.
+
+~~~~
+sudo apt update
+~~~~
+
+Then we install the Apache web server.
+
+~~~~
+sudo apt install apache2
+~~~~
+
+In the EC2 console, identify the security group used by the EC2 instance. Make sure that it has an inbound rule allowing inbound connections to port 80 from 0.0.0.0/0 (everywhere around the world). After that, open a browser and view the default Apache page at http://<public ip address>.
+
 
 ## (4) Understanding VPC Networking
 
