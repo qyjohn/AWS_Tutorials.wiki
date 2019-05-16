@@ -85,19 +85,19 @@ sudo mysql
 Now you can create users and databases in MySQL using user "root":
 
 ~~~~
-mysql> CREATE DATABASE web_demo;
+mysql> CREATE DATABASE test;
 mysql> CREATE USER 'username'@'localhost' IDENTIFIED BY 'password';
-mysql> GRANT ALL PRIVILEGES ON web_demo.* TO 'username'@'localhost';
+mysql> GRANT ALL PRIVILEGES ON test.* TO 'username'@'localhost';
 mysql> quit
 ~~~~
 
-You can also connect to MySQL using the newly created user:
+You can also connect to MySQL using the newly created user to do some simple exercise:
 
 ~~~~
 mysql -u username -p
 Enter password: 
 Welcome to the MySQL monitor.  Commands end with ; or \g.
-Your MySQL connection id is 8
+Your MySQL connection id is 13
 Server version: 5.7.26-0ubuntu0.18.04.1 (Ubuntu)
 
 Copyright (c) 2000, 2019, Oracle and/or its affiliates. All rights reserved.
@@ -108,15 +108,61 @@ owners.
 
 Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 
-mysql> use web_demo;
+mysql> use test;
 Database changed
-mysql> show tables;
-Empty set (0.00 sec)
+mysql> CREATE TABLE users (id INT, name VARCHAR(50));
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> SHOW TABLES;
++----------------+
+| Tables_in_test |
++----------------+
+| users          |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> DESCRIBE users;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| id    | int(11)     | YES  |     | NULL    |       |
+| name  | varchar(50) | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> INSERT INTO users (id, name) VALUES (1, "Johnny");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO users (id, name) VALUES (2, "Danny");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM users;
++------+--------+
+| id   | name   |
++------+--------+
+|    1 | Johnny |
+|    2 | Danny  |
++------+--------+
+2 rows in set (0.00 sec)
+
+mysql> UPDATE users SET name='Jacky' WHERE id=2;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM users;
++------+--------+
+| id   | name   |
++------+--------+
+|    1 | Johnny |
+|    2 | Jacky  |
++------+--------+
+2 rows in set (0.00 sec)
 
 mysql> quit
 Bye
-
 ~~~~
+
+For more getting started guidance on MySQL, please refer to tutorial [[105. AWS RDS 01]]. 
 
 ## (4) Understanding VPC Networking
 
