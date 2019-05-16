@@ -164,6 +164,8 @@ Bye
 
 For more getting started guidance on MySQL, please refer to tutorial [[105. AWS RDS 01]]. 
 
+At this point we have an LAMP stack ready. We will learn how to write some funny PHP code to later.
+
 ## (4) Understanding VPC Networking
 
 ## (5) Your first PHP code
