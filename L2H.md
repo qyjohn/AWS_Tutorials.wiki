@@ -168,6 +168,16 @@ At this point we have an LAMP stack ready. We will learn how to write some funny
 
 ## (4) Understanding VPC Networking
 
+The following is a typical corporate network topology diagram that can be found found on the Internet. Try to understand what people are trying to achieve.
+
+![Corporate](https://s3.amazonaws.com/media.qyjohn.net/bigdata-tutorial/corporate-network.png)
+
+The following is a topology diagram for your default AWS VPC:
+
+![VPC]（https://docs.aws.amazon.com/vpc/latest/userguide/images/default-vpc-diagram.png）
+
+On AWS, you have [Network ACL](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html) and [Security Group](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html) to protect your computing resources. Network ACL is a stateless firewall and it manages traffic in and out of your subnet. Security group is a stateful firewall and it manages traffic in and out of your computing resources such as EC2 instance, RDS instance, etc. 
+
 ## (5) Your first PHP code
 
 ## (6) Apache Logs
