@@ -69,6 +69,55 @@ sudo nano test.php
 
 Use CTRL+o to save the content. Use CTRL+x to quit the editor. If you need to perform search among the text, use CTRL+w.
 
+Now we install and configure MySQL server. When you run the second command, you are going to configure a password for user "root" in MySQL. Make sure that you remember this password.
+
+~~~~
+sudo apt install mysql-server
+sudo mysql_secure_installation
+~~~~
+
+Now you can connect to MySQL using user "root" using the auth_socket plugin, as below:
+
+~~~~
+sudo mysql
+~~~~
+
+Now you can create users and databases in MySQL using user "root":
+
+~~~~
+mysql> CREATE DATABASE web_demo;
+mysql> CREATE USER 'username'@'localhost' IDENTIFIED BY 'password';
+mysql> GRANT ALL PRIVILEGES ON web_demo.* TO 'username'@'localhost';
+mysql> quit
+~~~~
+
+You can also connect to MySQL using the newly created user:
+
+~~~~
+mysql -u username -p
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 5.7.26-0ubuntu0.18.04.1 (Ubuntu)
+
+Copyright (c) 2000, 2019, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use web_demo;
+Database changed
+mysql> show tables;
+Empty set (0.00 sec)
+
+mysql> quit
+Bye
+
+~~~~
+
 ## (4) Understanding VPC Networking
 
 ## (5) Your first PHP code
