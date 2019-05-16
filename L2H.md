@@ -176,12 +176,18 @@ The following is a topology diagram for your default AWS VPC. In VPC, you have [
 
 ![VPC](https://docs.aws.amazon.com/vpc/latest/userguide/images/security-diagram.png)
 
-Security group rules:
+Security group rules (inbound):
 
 | Source | Protocol | Port Range | Comments | 
 | --- | --- |--- | --- |
-| sg-xxxxxxxx | All | All | Allow All from sg-xxxxxxxx |
+| sg-xxxxxxxx | All | All | Allow all traffic from sg-xxxxxxxx |
+| 192.168.1.0/24 | TCP | 80 | Allow 192.168.1.0/24 to access port 80 |
 
+Security group rules (outbound):
+
+| Source | Protocol | Port Range | Comments | 
+| --- | --- |--- | --- |
+| 0.0.0.0/0 | All | All | Allow all outbound traffic |
 
 
 ## (5) Your first PHP code
