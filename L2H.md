@@ -176,6 +176,13 @@ The following is a topology diagram for your default AWS VPC. In VPC, you have [
 
 ![VPC](https://docs.aws.amazon.com/vpc/latest/userguide/images/security-diagram.png)
 
+Security group rules:
+
+| Source | Protocol | Port Range | Comments | 
+| --- | --- |--- | --- |
+| sg-xxxxxxxx | All | All | Allow All from sg-xxxxxxxx |
+
+
 
 ## (5) Your first PHP code
 
