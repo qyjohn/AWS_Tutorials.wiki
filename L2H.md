@@ -18,7 +18,20 @@ ssh -i keypair.pem ubuntu@<public ip address>
 
 * If you are using Windows, you will need to download an install an SSH client. The steps are described in this AWS documentation [Connecting to Your Linux Instance from Windows Using PuTTY](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/putty.html).
 
+* The above-mentioned AWS documentations also describe how to copy files between your local computer and your EC2 instance.
+
+* When you establish an SSH connection between your local computer and your EC2 instance, the connection can be dropped due to inactivity for a certain period of time. To avoid this behaviour, you can setup a keep-alive configuration in the SSH client. 
+
+* If you are using PuTTY on Windows, in your session properties, go to **Connection** and under **Sending of null packets to keep session active**, set **Seconds between keepalives (0 to turn off)** to something like **300** (5 minutes). 
+
+* If you are using a Mac, or any Linux distribution, you can achieve this by adding the following lines to the beginning of your ~/.ssh/config (create this file if it does not exist).
+
+~~~~
+ServerAliveInterval 300
+~~~~
+
 ## (3) Setup Apache, MySQL and PHP
+
 
 ## (4) Understanding VPC Networking
 
