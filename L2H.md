@@ -46,6 +46,28 @@ sudo apt install apache2
 
 In the EC2 console, identify the security group used by the EC2 instance. Make sure that it has an inbound rule allowing inbound connections to port 80 from 0.0.0.0/0 (everywhere around the world). After that, open a browser and view the default Apache page at http://public-ip-address.
 
+Now we install PHP on the EC2 instance:
+
+~~~~
+sudo apt install php
+~~~~
+
+Create a file test.php under /var/www/html with the following content. Then test the test page via http://public-ip-address/test.php. 
+
+~~~~
+<?php
+    phpinfo();
+?>
+~~~~
+
+You will certainly need a text editor to edit a text file. If you are not familiar with text editing on Linux, we recommend that you get started with nano. For example:
+
+~~~~
+cd /var/www/html
+sudo nano test.php
+~~~~
+
+Use CTRL+o to save the content. Use CTRL+x to quit the editor. If you need to perform search among the text, use CTRL+w.
 
 ## (4) Understanding VPC Networking
 
