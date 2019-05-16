@@ -91,7 +91,9 @@ mysql> GRANT ALL PRIVILEGES ON test.* TO 'username'@'localhost';
 mysql> quit
 ~~~~
 
-You can also connect to MySQL using the newly created user to do some simple exercise:
+If you simply copy and paste these commands, it will create a user with the username being "username" and the password being "password". Although this works on MySQL server with low security configuration, this is not recommended because it is not safe to do so. Please use your own username and stronger password in the learning process. 
+
+You can also connect to MySQL using the newly created user to do some simple simple exercise:
 
 ~~~~
 mysql -u username -p
