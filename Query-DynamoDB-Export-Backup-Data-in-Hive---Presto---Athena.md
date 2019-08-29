@@ -13,14 +13,14 @@ fuel_type, String
 attributes_confirmed, String
 ~~~~
 
-After you export the table to S3 using Data Pipeline, the exported data would look like the following:
+After you export the table to S3 using Data Pipeline, the exported data would look like the following. Each attribute is represented by a JSON object with both the data type and the actual data.
 
 ~~~~
 {"year":{"n":"2013"},"last_updated_at":{"n":"1564607918006"},"body_class":{"s":"Sedan"},"created_at":{"n":"1564607918006"},"make_model_code":{"s":"XXX"},"countries":{"sS":["CA","US"]},"fuel_type":{"s":"gas"},"attributes_confirmed":{"s":"could_not_confirm"}}
 {"year":{"n":"2014"},"last_updated_at":{"n":"1564607918007"},"body_class":{"s":"Carola"},"created_at":{"n":"1564607918007"},"make_model_code":{"s":"XX"},"countries":{"sS":["AU","CN"]},"fuel_type":{"s":"gas"},"attributes_confirmed":{"s":"confirmed"}}
 ~~~~
 
-If you use Glue to crawl the data, you will get the following table schema:
+If you use Glue to crawl the data, you will get the following table schema. Each column now becomes a struct, and the DynamoDB data type becomes an element in the struct. 
 
 ~~~~
   year struct<n:bigint>, 
@@ -33,7 +33,7 @@ If you use Glue to crawl the data, you will get the following table schema:
   attributes_confirmed struct<s:string>
 ~~~~
 
-If you want to query by *year*, you will need to query by *year.n*. For example:
+If you want to query by the value of *year* in DynamoDB, you will need to query by *year.n* in Hive. For example:
 
 ~~~~
 SELECT COUNT(*) FROM t WHERE year.n = 2013;
