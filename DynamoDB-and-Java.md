@@ -445,7 +445,7 @@ When the application is started with 3 threads, each thread requires a connectio
 2019-09-19 12:02:41,832 [Thread-1] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection request: [route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 0; route allocated: 0 of 50; total allocated: 0 of 50]
 ~~~~
 
-The connection pool knows that 3 connections are needed.
+Currently the connection pool has 0 connections, but sees 3 concurrent requests. To meet the requirements from all 3 threads, the connection pool knows that 3 connections are needed.
 
 ~~~~
 2019-09-19 12:02:41,845 [Thread-3] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection leased: [id: 1][route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 0; route allocated: 2 of 50; total allocated: 2 of 50]
@@ -502,6 +502,77 @@ When a connection has been idling longer than 60000 ms, it is being closed by th
 ~~~~
 
 When you run the demo with a small delay in the threads, the threads compete for connections, so all three connections in the pool are utilized in a round robbin manner. Since they are not idling longer than 60000 ms, they are preserved by the connection pool.
+
+It should be noted that each AmazonDynamoDBClient maintains its own connection pool. In the following example, each thread creates its own AmazonDynamoDBClient in the constructor. With this approach, if inside each thread the sleep interval is less than 60 seconds between PutItem requests, then all connections will be keep alive in the long term.
+
+~~~~
+import java.util.*;
+import com.amazonaws.regions.*;
+import com.amazonaws.services.dynamodbv2.*;
+import com.amazonaws.services.dynamodbv2.model.*;
+import com.amazonaws.services.dynamodbv2.document.*;
+import com.amazonaws.services.dynamodbv2.datamodeling.*;
+
+public class DDB_106 extends Thread
+{
+	public AmazonDynamoDBClient client;
+	public String tableName = "java-demo";
+	public int delay;
+
+	public DDB_106(int delay)
+	{
+		client = new AmazonDynamoDBClient();
+		client.configureRegion(Regions.AP_SOUTHEAST_2);
+		this.delay  = delay;
+	}
+
+	public void run()
+	{
+		Random r = new Random();
+		while (true)
+		{
+			try 
+			{
+				String hash = UUID.randomUUID().toString();
+				int sort = r.nextInt(1000000);
+				String value = hash + "-" + sort;
+
+				HashMap<String, AttributeValue> item = new HashMap<String, AttributeValue>();
+				item.put("hash", new AttributeValue(hash));
+				item.put("sort", new AttributeValue().withN(Integer.toString(sort)));
+				item.put("val", new AttributeValue(value));
+				PutItemRequest putItemRequest = new PutItemRequest().withTableName(tableName).withItem(item);
+				client.putItem(putItemRequest);
+				sleep(r.nextInt(delay));
+			} catch (Exception e) 
+			{
+				System.out.println(e.getMessage());
+				e.printStackTrace();
+			}
+		}
+	}
+
+        public static void main(String[] args)
+        {
+		try 
+		{
+			int threads = Integer.parseInt(args[0]);
+			int delay   = Integer.parseInt(args[1]); // delay in milliseconds
+
+			DDB_106[] workers = new DDB_106[threads];
+			for (int i=0; i<threads; i++)
+			{
+				workers[i] = new DDB_106(delay);
+				workers[i].start();
+			}
+		} catch (Exception e) 
+		{
+			System.out.println(e.getMessage());
+			e.printStackTrace();
+		}
+        }
+}
+~~~~
 
 The next question becomes, can an active connection stay active for ever?
 
