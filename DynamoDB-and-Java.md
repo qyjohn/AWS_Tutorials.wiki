@@ -260,7 +260,7 @@ d336f39f-b191-4eb7-8222-7504440ec21a,652087,d336f39f-b191-4eb7-8222-7504440ec21a
 5949aaa6-4643-4328-b103-323904c0aa18,702956,5949aaa6-4643-4328-b103-323904c0aa18-702956
 ~~~~
 
-The following code demonstrates how to load the input data into a [ConcurrentLinkedQueue](https://docs.oracle.com/javase/7/docs/api/java/util/concurrent/ConcurrentLinkedQueue.html).
+The following code demonstrates how to load the input data into a [ConcurrentLinkedQueue](https://docs.oracle.com/javase/7/docs/api/java/util/concurrent/ConcurrentLinkedQueue.html). If you run this demo with 10 threads, you can effectively reduce the execution time to about 60 seconds. 
 
 ~~~~
 import java.io.*;
@@ -316,6 +316,7 @@ public class DDB_104 extends Thread
 	{
 		try 
 		{
+                        int threads = Integer.parseInt(args[0]);
 			String file = args[1];
 			ConcurrentLinkedQueue<String> queue = new ConcurrentLinkedQueue<String>();
 			BufferedReader reader = new BufferedReader(new FileReader(file));
@@ -325,7 +326,6 @@ public class DDB_104 extends Thread
 				line = reader.readLine();
 			}
 
-                        int threads = Integer.parseInt(args[0]);
                         AtomicInteger counter = new AtomicInteger();
                         PrintCounter pc = new PrintCounter(counter);
                         pc.start();
