@@ -348,3 +348,11 @@ public class DDB_104 extends Thread
 	}
 }
 ~~~~
+
+### (5) Understanding Connection Pool
+
+The AmazonDynamoDBClient maintains a connection pool. You can observe the number of connections with the following command. Please note that not all connections to port 443 are created by your application.
+
+~~~~
+netstat -np | grep 443
+~~~~
