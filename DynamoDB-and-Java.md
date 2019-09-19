@@ -436,3 +436,11 @@ Run the same demo with 2 or 3 threads, with a 10 ms interval. You will see that 
 ### (6) Timeout and Retry
 
 
+### (7) The Consequence Of The Automatic Retry Mechanism
+
+### (8) Throttling and Burst Capacity
+
+### (9) Internal Server Error
+
+
+
