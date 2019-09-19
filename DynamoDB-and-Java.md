@@ -431,8 +431,6 @@ public class DDB_105 extends Thread
 
 Run this demo code with 2 or 3 threads, with a 10000 ms interval. You will see that at the beginning you have 2 or 3 connections established. However, after a while (such as 2 minutes), only one connection is preserved. If you run the same demo with 2 or 3 threads, but with a 10 ms interval. You will see that all connections are preserved in the long term. 
 
-If you observe carefully, you will notice that when you run the demo with a big interval, the "extra" connections first enter CLOSE_WAIT state before disappearing, indicating the other end of the connection (the DynamoDB service) has been closed while the local end is still waiting for the application to close. However, aren't we using persistent connections in the AmazonDynamoDBClent?
-
 Add the following configuration to your log4j.properties to observe how connections are used during this process.
 
 ~~~~
@@ -497,8 +495,20 @@ Now we have 3 alive connections in the connection pool. Because of the random de
 2019-09-19 12:02:45,245 [Thread-3] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection leased: [id: 1][route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 2; route allocated: 3 of 50; total allocated: 3 of 50]
 ~~~~
 
+When a connection has been idling longer than 60000 ms, it is being closed by the connection pool. 
+
+~~~~
+2019-09-19 12:10:41,512 [java-sdk-http-connection-reaper] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Closing connections idle longer than 60000 MILLISECONDS
+~~~~
+
+When you run the demo with a small delay in the threads, the threads compete for connections, so all three connections in the pool are utilized in a round robbin manner. Since they are not idling longer than 60000 ms, they are preserved by the connection pool.
+
+The next question becomes, can an active connection stay active for ever?
 
 
+(6) Understand Latency
+
+first connection panalty. 
 
 Because of the  In other words, the DynamoDB service actively closes persistent connections when they are not being used. 
 
