@@ -429,9 +429,78 @@ public class DDB_105 extends Thread
 }
 ~~~~
 
-Run this demo code with 2 or 3 threads, with a 10000 ms interval. You will see that at the beginning you have 2 or 3 connections established. However, after a while (such as 2 minutes), only one connection is preserved. 
+Run this demo code with 2 or 3 threads, with a 10000 ms interval. You will see that at the beginning you have 2 or 3 connections established. However, after a while (such as 2 minutes), only one connection is preserved. If you run the same demo with 2 or 3 threads, but with a 10 ms interval. You will see that all connections are preserved in the long term. 
 
-Run the same demo with 2 or 3 threads, with a 10 ms interval. You will see that all connections are preserved in the long term. 
+If you observe carefully, you will notice that when you run the demo with a big interval, the "extra" connections first enter CLOSE_WAIT state before disappearing, indicating the other end of the connection (the DynamoDB service) has been closed while the local end is still waiting for the application to close. However, aren't we using persistent connections in the AmazonDynamoDBClent?
+
+Add the following configuration to your log4j.properties to observe how connections are used during this process.
+
+~~~~
+log4j.logger.org.apache.http.impl.conn=DEBUG
+~~~~
+
+When the application is started with 3 threads, each thread requires a connection, we have the following:
+
+~~~~
+2019-09-19 12:02:41,832 [Thread-2] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection request: [route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 0; route allocated: 0 of 50; total allocated: 0 of 50]
+2019-09-19 12:02:41,832 [Thread-3] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection request: [route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 0; route allocated: 0 of 50; total allocated: 0 of 50]
+2019-09-19 12:02:41,832 [Thread-1] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection request: [route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 0; route allocated: 0 of 50; total allocated: 0 of 50]
+~~~~
+
+The connection pool knows that 3 connections are needed.
+
+~~~~
+2019-09-19 12:02:41,845 [Thread-3] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection leased: [id: 1][route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 0; route allocated: 2 of 50; total allocated: 2 of 50]
+2019-09-19 12:02:41,845 [Thread-1] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection leased: [id: 2][route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 0; route allocated: 3 of 50; total allocated: 3 of 50]
+2019-09-19 12:02:41,845 [Thread-2] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection leased: [id: 0][route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 0; route allocated: 3 of 50; total allocated: 3 of 50]
+~~~~
+
+The connection pool creates 3 connections:
+
+~~~~
+2019-09-19 12:02:41,851 [Thread-2] DEBUG org.apache.http.impl.conn.DefaultHttpClientConnectionOperator -  Connecting to dynamodb.ap-southeast-2.amazonaws.com/52.94.13.204:443
+2019-09-19 12:02:41,851 [Thread-1] DEBUG org.apache.http.impl.conn.DefaultHttpClientConnectionOperator -  Connecting to dynamodb.ap-southeast-2.amazonaws.com/52.94.13.204:443
+2019-09-19 12:02:41,851 [Thread-3] DEBUG org.apache.http.impl.conn.DefaultHttpClientConnectionOperator -  Connecting to dynamodb.ap-southeast-2.amazonaws.com/52.94.13.204:443
+2019-09-19 12:02:42,044 [Thread-1] DEBUG org.apache.http.impl.conn.DefaultHttpClientConnectionOperator -  Connection established 172.31.0.20:48658<->52.94.13.204:443
+2019-09-19 12:02:42,044 [Thread-2] DEBUG org.apache.http.impl.conn.DefaultHttpClientConnectionOperator -  Connection established 172.31.0.20:48656<->52.94.13.204:443
+2019-09-19 12:02:42,044 [Thread-2] DEBUG org.apache.http.impl.conn.DefaultManagedHttpClientConnection -  http-outgoing-0: set socket timeout to 50000
+2019-09-19 12:02:42,044 [Thread-1] DEBUG org.apache.http.impl.conn.DefaultManagedHttpClientConnection -  http-outgoing-2: set socket timeout to 50000
+2019-09-19 12:02:42,044 [Thread-3] DEBUG org.apache.http.impl.conn.DefaultHttpClientConnectionOperator -  Connection established 172.31.0.20:48660<->52.94.13.204:443
+2019-09-19 12:02:42,044 [Thread-3] DEBUG org.apache.http.impl.conn.DefaultManagedHttpClientConnection -  http-outgoing-1: set socket timeout to 50000
+~~~~
+
+Setting up KeepAlive parameter for the connections:
+
+~~~~
+2019-09-19 12:02:42,077 [Thread-2] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection [id: 0][route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443] can be kept alive for 60.0 seconds
+2019-09-19 12:02:42,077 [Thread-1] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection [id: 2][route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443] can be kept alive for 60.0 seconds
+~~~~
+
+When a connection has been used by the thread, it is released back to the connection pool:
+
+~~~~
+2019-09-19 12:02:42,077 [Thread-2] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection released: [id: 0][route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 2; route allocated: 3 of 50; total allocated: 3 of 50]
+2019-09-19 12:02:42,077 [Thread-1] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection released: [id: 2][route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 2; route allocated: 3 of 50; total allocated: 3 of 50]
+2019-09-19 12:02:42,077 [Thread-3] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection [id: 1][route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443] can be kept alive for 60.0 seconds
+2019-09-19 12:02:42,077 [Thread-3] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection released: [id: 1][route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 3; route allocated: 3 of 50; total allocated: 3 of 50]
+~~~~
+
+Now we have 3 alive connections in the connection pool. Because of the random delay in each thread, at any point in time, the application actually only need one connection. The connection pool is implemented in a last-in-first-out style, the last connection returned (in this case, id 1) to the connection pool now becomes the only one that is leased. 
+
+~~~~
+2019-09-19 12:02:44,679 [Thread-2] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection request: [route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 3; route allocated: 3 of 50; total allocated: 3 of 50]
+2019-09-19 12:02:44,679 [Thread-2] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection leased: [id: 1][route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 2; route allocated: 3 of 50; total allocated: 3 of 50]
+2019-09-19 12:02:44,679 [Thread-2] DEBUG org.apache.http.impl.conn.DefaultManagedHttpClientConnection -  http-outgoing-1: set socket timeout to 50000
+2019-09-19 12:02:44,686 [Thread-2] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection [id: 1][route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443] can be kept alive for 60.0 seconds
+2019-09-19 12:02:44,686 [Thread-2] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection released: [id: 1][route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 3; route allocated: 3 of 50; total allocated: 3 of 50]
+2019-09-19 12:02:45,245 [Thread-3] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection request: [route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 3; route allocated: 3 of 50; total allocated: 3 of 50]
+2019-09-19 12:02:45,245 [Thread-3] DEBUG org.apache.http.impl.conn.PoolingHttpClientConnectionManager -  Connection leased: [id: 1][route: {s}->https://dynamodb.ap-southeast-2.amazonaws.com:443][total kept alive: 2; route allocated: 3 of 50; total allocated: 3 of 50]
+~~~~
+
+
+
+
+Because of the  In other words, the DynamoDB service actively closes persistent connections when they are not being used. 
 
 Persistent connection being dropped on the client side. 
 
@@ -445,6 +514,5 @@ Persistent connection being dropped on the server side.
 ### (8) Throttling and Burst Capacity
 
 ### (9) Internal Server Error
-
 
 
