@@ -433,6 +433,10 @@ Run this demo code with 2 or 3 threads, with a 10000 ms interval. You will see t
 
 Run the same demo with 2 or 3 threads, with a 10 ms interval. You will see that all connections are preserved in the long term. 
 
+Persistent connection being dropped on the client side. 
+
+Persistent connection being dropped on the server side.
+
 ### (6) Timeout and Retry
 
 
