@@ -252,9 +252,9 @@ From time to time, you have a single input source (for example, the input data i
 In demo.csv, we have 100,000 lines representing 100,000 items to be loaded into the DynamoDB table. Each line is similar to the sample data shown below. If we import the data with a single thread, this would require about 600 seconds (with 165 requests per second). 
 
 ~~~~
-179e24e4-daa3-11e9-9dc8-02372363c5d4,4931,179e24e4-daa3-11e9-9dc8-02372363c5d4 
-179e4532-daa3-11e9-aced-02372363c5d4,5925,179e4532-daa3-11e9-aced-02372363c5d4 
-179e64e0-daa3-11e9-97c8-02372363c5d4,15652,179e64e0-daa3-11e9-97c8-02372363c5d4 
-179e83f8-daa3-11e9-bbaa-02372363c5d4,9957,179e83f8-daa3-11e9-bbaa-02372363c5d4 
-179ea4aa-daa3-11e9-9369-02372363c5d4,4381,179ea4aa-daa3-11e9-9369-02372363c5d4 
+91f9c0f4-daa3-11e9-b640-02372363c5d4,1820,91f9c0f4-daa3-11e9-b640-02372363c5d4+4788
+91f9e1f6-daa3-11e9-8ba2-02372363c5d4,19,91f9e1f6-daa3-11e9-8ba2-02372363c5d4+19644
+91fa0140-daa3-11e9-85ac-02372363c5d4,29825,91fa0140-daa3-11e9-85ac-02372363c5d4+3275
+91fa2076-daa3-11e9-88e5-02372363c5d4,12163,91fa2076-daa3-11e9-88e5-02372363c5d4+30641
+91fa3e80-daa3-11e9-aad1-02372363c5d4,15952,91fa3e80-daa3-11e9-aad1-02372363c5d4+23533
 ~~~~
