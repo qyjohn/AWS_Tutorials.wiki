@@ -136,3 +136,5 @@ public class DDB_102 extends Thread
 ~~~~
 
 Run this demo code with 4 threads, now you can see that we are not performing approximately 40,000 PutItem API calls in am minute, which is about 660 requests per second. As you can see, it is not difficult to improve the performance of a traditional single-thread application with a multi-thread implementation. 
+
+Run the demo with more threads, for example, 8, 16, 32 threads. Observe the changes in performance (requests per second) when the number of threads changes.
