@@ -63,3 +63,76 @@ public class DDB_101
 }
 ~~~~
 
+The answer to this question depends on the average time needed to complete a PutItem API call. As we know, DynamoDB is expected to offer single digit millisecond latency. As such, it is reasonable to make the assume that the round-trip latency for the PutItem API call is between 5 to 10 ms. This gives 100 to 200 PutItem requests per second.
+
+Run the above-mentioned program, and review the SuccessfulRequestlatency metric (sample count) for PutItem API calls, we notice that there a approximately 10,000 sample code in a minute, which is about 170 PutItem API calls per second.  
+
+### (2) Demo 102
+
+To take full advantage of the provisioned WCU on the above-mentioned DynamoDB table, we need to use multiple threads in the application. The following example demonstrates how to achieve this.
+
+~~~~
+import java.util.*;
+import com.amazonaws.regions.*;
+import com.amazonaws.services.dynamodbv2.*;
+import com.amazonaws.services.dynamodbv2.model.*;
+import com.amazonaws.services.dynamodbv2.document.*;
+import com.amazonaws.services.dynamodbv2.datamodeling.*;
+
+public class DDB_102 extends Thread
+{
+        public AmazonDynamoDBClient client;
+	public String tableName = "java-demo";
+
+        public DDB_102()
+        {
+                client = new AmazonDynamoDBClient();
+                client.configureRegion(Regions.AP_SOUTHEAST_2);
+        }
+
+	public void run()
+	{
+		Random r = new Random();
+		while (true)
+		{
+			try 
+			{
+				String hash = UUID.randomUUID().toString();
+				int sort = r.nextInt(1000000);
+				String value = hash + "-" + sort;
+
+				HashMap<String, AttributeValue> item = new HashMap<String, AttributeValue>();
+				item.put("hash", new AttributeValue(hash));
+				item.put("sort", new AttributeValue().withN(Integer.toString(sort)));
+				item.put("val", new AttributeValue(value));
+				PutItemRequest putItemRequest = new PutItemRequest().withTableName(tableName).withItem(item);
+	                        client.putItem(putItemRequest);
+			} catch (Exception e) 
+			{
+				System.out.println(e.getMessage());
+				e.printStackTrace();
+			}
+		}
+	}
+
+        public static void main(String[] args)
+        {
+		try 
+		{
+			int threads = Integer.parseInt(args[0]);
+			DDB_102[] workers = new DDB_102[threads];
+			for (int i=0; i<threads; i++)
+			{
+				workers[i] = new DDB_102();
+				workers[i].start();
+			}
+		} catch (Exception e) 
+		{
+			System.out.println(e.getMessage());
+			e.printStackTrace();
+		}
+        }
+}
+~~~~
+
+Run this demo code with 4 threads, now you can see that we are not performing approximately 40,000 PutItem API calls in am minute, which is about 660 requests per second. As you can see, it is not difficult to improve the performance of a traditional single-thread application with a multi-thread implementation. 
