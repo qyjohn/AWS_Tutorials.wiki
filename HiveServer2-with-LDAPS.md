@@ -79,7 +79,7 @@ $ beeline
 Beeline version 2.3.5-amzn-1 by Apache Hive
 beeline> !connect jdbc:hive2://ip-172-32-7-245:10000/
 Connecting to jdbc:hive2://ip-172-32-7-245:10000/
-Enter username for jdbc:hive2://ip-172-32-7-245:10000/: qyjohn
+Enter username for jdbc:hive2://ip-172-32-7-245:10000/: username
 Enter password for jdbc:hive2://ip-172-32-7-245:10000/: *********
 Connected to: Apache Hive (version 2.3.5-amzn-1)
 Driver: Hive JDBC (version 2.3.5-amzn-1)
