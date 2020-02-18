@@ -4,7 +4,9 @@ Assuming that you mis-configure your EMR cluster to the point that you are no lo
 
 * For the original cluster, on each node create a snapshot of the EBS volume (the data volume), then create a new EBS volume from the snapshot (in the same availability zone). Attach the new EBS volume to the corresponding node in the new EMR cluster as /dev/sdf. For example:
 
+~~~~
 Node-0 -- Volume-0 -> Snapshot-0 -> Volume-0 -> Node-0 (/dev/sdf)
+~~~~
 
 * SSH into the master node on the new EMR cluster, do the following:
 
@@ -54,8 +56,14 @@ Edit /etc/hadoop/conf/hdfs-site.xml, with the following changes:
 
 * On the master node, start HDFS namenode
 
+~~~~
 sudo initctl start hadoop-hdfs-namenode
+~~~~
 
 * On the core nodes, start HDFS datanode
 
+~~~~
 sudo initctl start hadoop-hdfs-datanode
+~~~~
+
+At this point you should have the old data on the new EMR cluster. 
