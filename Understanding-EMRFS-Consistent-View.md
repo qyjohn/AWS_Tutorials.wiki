@@ -1,4 +1,4 @@
-### 1. Creating the metadata table
+### Creating the metadata table
 
 ~~~~
 emrfs create-metadata
@@ -10,7 +10,7 @@ Looking into the DynamoDB table, you will see the following item in it.
 |---|---|---|---|---|
 | MultiKeyStoreTag | TableRole | 0 | 1585695395067 | AA==  |
 
-### 2. Copy a test file to S3 using the AWS CLI, then read the file using HDFS command.
+### Copy a test file to S3 using the AWS CLI, then read the file using HDFS command.
 
 ~~~~
 bucket="my-s3-bucket-name"
@@ -23,3 +23,16 @@ Looking into the DynamoDB table, you will see the content remains the same. That
 | hashKey | rangeKey | deletionTTL | lastModified | payload  |
 |---|---|---|---|---|
 | MultiKeyStoreTag | TableRole | 0 | 1585695395067 | AA==  |
+
+#### EMRFS Sync
+
+~~~~
+emrfs sync s3://$bucket/
+~~~~
+
+Looking into the DynamoDB table, now you have the following items.
+
+| hashKey | rangeKey | deletionTTL | lastModified | payload | eTag |
+|---|---|---|---|---|---|
+| MultiKeyStoreTag | TableRole | 0 | 1585695395067 | AA== |   |
+| /my-s3-bucket-name | test.txt | 0 | 1585696510965 | CAEQABgA | d577273ff885c3f84dadb8578bb41399 |
