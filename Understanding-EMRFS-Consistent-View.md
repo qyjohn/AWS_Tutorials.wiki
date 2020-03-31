@@ -24,7 +24,7 @@ Looking into the DynamoDB table, you will see the content remains the same. That
 |---|---|---|---|---|
 | MultiKeyStoreTag | TableRole | 0 | 1585695395067 | AA==  |
 
-#### EMRFS Sync
+#### EMRFS Sync & Diff
 
 ~~~~
 emrfs sync s3://$bucket/
@@ -49,3 +49,24 @@ com.amazon.ws.emr.hadoop.fs.consistency.exception.ConsistencyException: 1 items 
 
 As you can see, deleting the object from S3 using AWS CLI does not delete the metadata. This results in the EMRFS inconsistency issue shown in the above-mentioned example.
 
+Now we have some inconsistency, let's try a diff and sync.
+
+~~~~
+$ emrfs diff s3://$bucket
+20/03/31 23:40:04 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+EmrFsApplication.scala(91): dynamoDB endPoint = dynamodb.ap-southeast-2.amazonaws.com
+EmrFsApplication.scala(99): s3 endPoint = s3.ap-southeast-2.amazonaws.com
+EmrFsApplication.scala(107): sqs endPoint = sqs.ap-southeast-2.amazonaws.com
+BOTH | MANIFEST ONLY | S3 ONLY
+
+$ emrfs sync s3://$bucket
+20/03/31 23:40:38 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+EmrFsApplication.scala(91): dynamoDB endPoint = dynamodb.ap-southeast-2.amazonaws.com
+EmrFsApplication.scala(99): s3 endPoint = s3.ap-southeast-2.amazonaws.com
+EmrFsApplication.scala(107): sqs endPoint = sqs.ap-southeast-2.amazonaws.com
+Done syncing s3://331982-syd                                      0 added | 0 updated | 0 removed | 0 unchanged
+creating 0 folder key(s)
+[hadoop@ip-172-32-13-198 ~]$ 
+~~~~
+
+Looking into the metadata table, we still have the same two items in the table. This is the interesting part. No difference is found when doing "emrfs diff", although the object has been deleted from S3 and there is a record for the object in metadata. Doing an "emrfs sync" does not fix the issue either.
