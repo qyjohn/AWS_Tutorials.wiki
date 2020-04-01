@@ -146,3 +146,6 @@ $ emrfs diff s3://331982-syd
 20/04/01 00:05:17 DEBUG http.wire: http-outgoing-5 << "{"ConsumedCapacity":{"CapacityUnits":0.5,"TableName":"EmrFSMetadata"},"Count":0,"Items":[],"ScannedCount":1}"
 ~~~~
 
+So, the issue seems to be in the final Scan and Query steps, the Scan and Query returns nothing, although the item exists in the table. That is, the wrong ScanFilter is used in the Scan, or KeyConditions is used in the Query.
+
+Will look further.
