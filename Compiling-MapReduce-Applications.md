@@ -1,13 +1,11 @@
-The following tutorial works on EMR-5.29.0.
+The following tutorial works on Ubuntu 18.04.
 
-### 1. Include Apache Maven
+### 1. Include JDK and Apache Maven
 
 First of all we install Apache Maven.
 
 ~~~~
-sudo wget https://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.repo -O /etc/yum.repos.d/epel-apache-maven.repo
-sudo sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
-sudo yum install -y apache-maven
+sudo apt install 
 ~~~~
 
 It should be noted that this will change the default JDK and JRE on EMR.
