@@ -1,4 +1,8 @@
-### Include Apache Maven
+The following tutorial works on EMR-5.29.0.
+
+### 1. Include Apache Maven
+
+First of all we install Apache Maven.
 
 ~~~~
 sudo wget https://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.repo -O /etc/yum.repos.d/epel-apache-maven.repo
@@ -6,12 +10,21 @@ sudo sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
 sudo yum install -y apache-maven
 ~~~~
 
-### Create a demo Maven project
+It should be noted that this will change the default JDK and JRE on EMR.
 
-Use the following command to create an empty Maven project.
+### 2. Create a demo Maven project
+
+Use the following command to create an empty Maven project in your home folder.
 
 ~~~~
+cd ~
 mvn archetype:generate -DgroupId=net.qyjohn.emr -DartifactId=demo -DinteractiveMode=false
+~~~~
+
+This will create a *demo* folder, with some skeleton code. 
+
+~~~~
+cd demo
 ~~~~
 
 Replace pom.xml with the following content:
@@ -127,3 +140,35 @@ public class WordCount {
   }
 }
 ~~~~
+
+### 3. Build the demo project
+
+Use the following command to build the demo project:
+
+~~~~
+mvn package
+~~~~
+
+It is likely that you are going to get the following error message at the end:
+
+~~~~
+[INFO] Changes detected - recompiling the module!
+[WARNING] File encoding has not been set, using platform encoding UTF-8, i.e. build is platform dependent!
+[INFO] Compiling 2 source files to /home/hadoop/demo/target/classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 01:46 min
+[INFO] Finished at: 2020-04-23T05:45:07Z
+[INFO] Final Memory: 14M/223M
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.1:compile (default-compile) on project demo: Fatal error compiling: invalid target release: 1.8 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+~~~~
+
+On EMR-5.29.0 and earlier, 
