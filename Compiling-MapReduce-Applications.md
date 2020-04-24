@@ -154,7 +154,9 @@ Use the following command to build the demo project:
 mvn package
 ~~~~
 
-It is likely that you are going to get the following error message at the end:
+After this you will get a jar file *target/demo-0.0.1-SNAPSHOT.jar*. This is your application that is ready to used on your EMR cluster.
+
+If you attempt to install Maven on your EMR cluster, then compile the above-mentioned project, it is likely that you will get the following error message:
 
 ~~~~
 [INFO] Changes detected - recompiling the module!
@@ -176,4 +178,57 @@ It is likely that you are going to get the following error message at the end:
 [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
 ~~~~
 
-On EMR-5.29.0 and earlier, 
+The reason for this is, when you use "sudo yum install apache-maven" to install Maven, the command also downgraded the default JDK (and JRE) version to 1.7. This will break many daemons running on the EMR cluster, because the majority of them are using JAR's compiled with Java 1.8. 
+
+### 4. Run the demo project
+
+Copy *target/demo-0.0.1-SNAPSHOT.jar* to your EMR cluster as */home/hadoop/demo-0.0.1-SNAPSHOT.jar*. Then get some test data from the Gutenberg project:
+
+~~~~
+cd ~
+wget https://www.gutenberg.org/files/1342/1342-0.txt
+wget http://www.gutenberg.org/cache/epub/25525/pg25525.txt
+~~~~ 
+
+Move the data to HDFS, under folder "input":
+
+~~~~
+hdfs dfs -mkdir input
+hdfs dfs -put 1342-0.txt input
+hdfs dfs -put pg25525.txt input
+~~~~
+
+Now run the example, with folder "output" as the output destination:
+
+~~~~
+hadoop jar /home/hadoop/demo-0.0.1-SNAPSHOT.jar net.qyjohn.emr.WordCount /user/hadoop/input /user/hadoop/output
+~~~~
+
+We can also run this against input and output on S3:
+
+~~~~
+aws s3 cp 1342-0.txt s3://my-bucket-name/input/1.txt
+aws s3 cp pg25525.txt s3://my-bucket-name/input/2.txt
+hadoop jar /home/hadoop/demo-0.0.1-SNAPSHOT.jar net.qyjohn.emr.WordCount s3://my-bucket-name/input s3://my-bucket-name/output
+~~~~
+
+When you have the input / output on S3, you will see S3 counters in the console:
+
+~~~~
+	File System Counters
+		FILE: Number of bytes read=120947
+		FILE: Number of bytes written=1097938
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=184
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=2
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=0
+		S3: Number of bytes read=825894
+		S3: Number of bytes written=155214
+		S3: Number of read operations=0
+		S3: Number of large read operations=0
+		S3: Number of write operations=0
+~~~~
