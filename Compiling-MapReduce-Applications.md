@@ -5,7 +5,8 @@ The following tutorial works on Ubuntu 18.04.
 First of all we install Apache Maven.
 
 ~~~~
-sudo apt install 
+sudo apt update
+sudo apt install openjdk-8-jdk-headless maven
 ~~~~
 
 It should be noted that this will change the default JDK and JRE on EMR.
