@@ -212,7 +212,7 @@ aws s3 cp pg25525.txt s3://my-bucket-name/input/2.txt
 hadoop jar /home/hadoop/demo-0.0.1-SNAPSHOT.jar net.qyjohn.emr.WordCount s3://my-bucket-name/input s3://my-bucket-name/output
 ~~~~
 
-When you have the input / output on S3, you will see S3 counters in the console:
+When you have the input / output on S3, you will see S3 counters in the stdout. These counters would appear in the CloudWatch metrics for the EMR cluster. 
 
 ~~~~
 	File System Counters
