@@ -54,6 +54,12 @@ Replace pom.xml with the following content:
       <version>${hadoop.version}</version>
       <scope>provided</scope>
   </dependency>
+<dependency>
+  <groupId>junit</groupId>
+  <artifactId>junit</artifactId>
+  <version>4.11</version>
+  <scope>test</scope>
+</dependency>
 </dependencies>
 <build>
           <plugins>
