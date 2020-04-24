@@ -9,8 +9,6 @@ sudo apt update
 sudo apt install openjdk-8-jdk-headless maven
 ~~~~
 
-It should be noted that this will change the default JDK and JRE on EMR.
-
 ### 2. Create a demo Maven project
 
 Use the following command to create an empty Maven project in your home folder.
