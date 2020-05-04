@@ -56,7 +56,7 @@ val input= "alluxio://192.168.2.89:19998/test.csv"
 val df=spark.read.format("csv").option("header","false").load(input) 
 ~~~~
 
-hdfs-site.xml
+core-site.xml
 
 ~~~~
 <property>
