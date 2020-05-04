@@ -49,6 +49,8 @@ Copy the local file to Alluxio:
 
 /home/hadoop/alluxio-1.8.1/client/alluxio-1.8.1-client.jar
 
+If you do not find a good place to put this file, put it under emrfs/lib/.
+
 ~~~~
 val input= "alluxio://192.168.2.89:19998/test.csv"
 val df=spark.read.format("csv").option("header","false").load(input) 
