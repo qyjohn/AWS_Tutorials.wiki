@@ -44,14 +44,3 @@ Using SQS to implement a scalable batch processing system.
 
 A quick review of what we learn.
 
-[[202. AWS DynamoDB 01]]
-
-DynamoDB basics.
-
-[[201. Large Scale Sorting on EMR]]
-
-Large scale sorting example on EMR cluster.
-
-[[203. Kinesis Streams and DynamoDB Streams]]
-
-Getting started with Kinesis Streams.
