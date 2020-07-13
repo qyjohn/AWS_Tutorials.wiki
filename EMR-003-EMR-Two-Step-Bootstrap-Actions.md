@@ -85,3 +85,33 @@ fi
 stop presto-server
 start presto-server
 ~~~~
+
+In the ideal case, we may want to wait for the EMR cluster to enter WAITING state before implementing further customizations. This allows the EMR cluster to finish installing and configuring Hadoop and other applications as expected. On the EMR nodes, there is a configuration file /mnt/var/lib/info/job-flow.json that contains the EMR cluster id. We can usethe following steps to achieve what we want:
+
+- Get the EMR cluster id from /mnt/var/lib/info/job-flow.json
+
+- Get the status of the EMR cluster with the AWS CLI
+ 
+- If the status is not WAITING, sleep for 2 minutes and try again. The reason is it usually takes more than 10 minutes for the EMR cluster to become WAITING. Therefore, it is not necessary to poll with a smaller interval.
+
+- When the status becomes WAITING, use chmod to modify the permissions.
+
+The whole logic can be implemented in the following bash script (in script B):
+
+~~~~
+#!/bin/bash
+cluster=$(cat /mnt/var/lib/info/job-flow.json | jq -r .jobFlowId)
+status=$(aws emr describe-cluster --cluster-id $cluster | jq -r .Cluster.Status.State)
+while [ $status != 'WAITING' ]
+do
+  sleep 120
+  status=$(aws emr describe-cluster --cluster-id $cluster | jq -r .Cluster.Status.State)
+done
+#
+# Now the EMR cluster becomes WAITING, do your work here
+#
+
+exit 0
+~~~~
+
+It should be noted that this approach requires all the nodes in the EMR cluster to be able to reach the EMR service, and the IAM role on the EMR cluster allows it to make the DescribeCluster API call.
