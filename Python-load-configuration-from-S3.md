@@ -29,6 +29,6 @@ Parsing configuration file
 """
 config = configparser.ConfigParser()
 config.read_string(content)
-print(config['Default']['S3Location'])
+print(config['Default']['s3Location'])
 print(config['Default']['sqlStatement'])
 ~~~~
