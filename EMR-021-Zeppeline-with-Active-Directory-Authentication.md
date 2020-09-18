@@ -31,7 +31,9 @@ This was done following this particular AWS documentation. The user logon name i
 
 https://docs.aws.amazon.com/directoryservice/latest/admin-guide/ms_ad_manage_users_groups.html
 
-### Launch an EMR cluster with EMR-5.30.1, with Zeppelin installed. SSH into the master node and confirm that ldapsearch was working.
+### Quick LDAP Test
+
+Launch an EMR cluster with EMR-5.30.1, with Zeppelin installed. SSH into the master node and confirm that ldapsearch was working.
 
 ~~~~
 sudo yum install openldap-clients
