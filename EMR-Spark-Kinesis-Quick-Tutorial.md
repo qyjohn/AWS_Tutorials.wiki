@@ -29,7 +29,7 @@ wget https://repo1.maven.org/maven2/com/qubole/spark/spark-sql-kinesis_2.11/1.2.
 #### Start pyspark
 
 ~~~~
-pyspark --jars /home/hadoop/spark-sql-kinesis_2.11-1.2.0_spark-2.4.jar;/usr/lib/spark/jars/spark-sql_2.11-2.4.6-amzn-0.jar
+pyspark --jars /home/hadoop/spark-sql-kinesis_2.11-1.2.0_spark-2.4.jar
 ~~~~
 
 #### Read from Stream
@@ -47,5 +47,5 @@ kinesis = spark.readStream.format('kinesis').option('streamName', stream).option
 
 schema = StructType([StructField("message_id", StringType()), StructField("count", IntegerType())])
 
-kinesis.selectExpr('CAST(data AS STRING)').select(from_json('data', schema).alias('data')).select('data.*').writeStream.outputMode('append').format('console').trigger(once=True).start().awaitTermination()
+kinesis.selectExpr('CAST(data AS STRING)').select(from_json('data', schema).alias('data')).select('data.*').writeStream.outputMode('append').format('console').trigger(once=True).start()
 ~~~~
