@@ -100,18 +100,17 @@ The whole logic can be implemented in the following bash script (in script B):
 
 ~~~~
 #!/bin/bash
-cluster=$(cat /mnt/var/lib/info/job-flow.json | jq -r .jobFlowId)
-status=$(aws emr describe-cluster --cluster-id $cluster | jq -r .Cluster.Status.State)
-while [ $status != 'WAITING' ]
+#
+# Wait for EMR provisioning to become successful.
+#
+while [[ $(sed '/localInstance {/{:1; /}/!{N; b1}; /nodeProvision/p}; d' /emr/instance-controller/lib/info/job-flow-state.txt | sed '/nodeProvisionCheckinRecord {/{:1; /}/!{N; b1}; /status/p}; d' | awk '/SUCCESSFUL/' | xargs) != "status: SUCCESSFUL" ]];
 do
-  sleep 120
-  status=$(aws emr describe-cluster --cluster-id $cluster | jq -r .Cluster.Status.State)
+  sleep 1
 done
 #
-# Now the EMR cluster becomes WAITING, do your work here
+# Now the EMR cluster is ready. Do your work here.
 #
 
 exit 0
 ~~~~
 
-It should be noted that this approach requires all the nodes in the EMR cluster to be able to reach the EMR service, and the IAM role on the EMR cluster allows it to make the DescribeCluster API call.
