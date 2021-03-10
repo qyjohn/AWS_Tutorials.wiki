@@ -21,3 +21,9 @@ In the example above, each thread would have its own Boto3 session and its own i
 Resources are **not** thread safe. These special classes contain additional meta data that cannot be shared between threads. When using a Resource, it is recommended to instantiate a new Resource for each thread, as is shown in the example above.
 
 Low-level clients **are** thread safe. When using a low-level client, it is recommended to instantiate your client then pass that client object to each of your threads.
+
+### .NET
+
+Client objects are thread safe, disposable, and can be reused. (Client objects are inexpensive, so you are not incurring a large overhead by constructing multiple instances, but it’s not a bad idea to create and reuse a client.)
+
+The SDK has a number of high-level abstractions built on top of the various service clients. These classes are thread safe, disposable, and cacheable.
