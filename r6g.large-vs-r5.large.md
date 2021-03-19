@@ -1,5 +1,7 @@
 ### r6g.large with 1024 GB root EBS volume
 
+CPU Benchmark:
+
 ~~~~
    #    #  #    #  #  #    #          #####   ######  #    #   ####   #    #
    #    #  ##   #  #   #  #           #    #  #       ##   #  #    #  #    #
@@ -145,7 +147,61 @@ System Call Overhead                          15000.0    2720605.2   1813.7
 System Benchmarks Index Score                                        2801.3
 ~~~~
 
+Memory Benchmark:
+
+~~~~
+[ec2-user@ip-172-31-85-115 mbw]$ ./mbw 4096
+Long uses 8 bytes. Allocating 2*536870912 elements = 8589934592 bytes of memory.
+Using 262144 bytes as blocks for memcpy block copy test.
+Getting down to business... Doing 10 runs per test.
+0	Method: MEMCPY	Elapsed: 0.26169	MiB: 4096.00000	Copy: 15652.227 MiB/s
+1	Method: MEMCPY	Elapsed: 0.26057	MiB: 4096.00000	Copy: 15719.565 MiB/s
+2	Method: MEMCPY	Elapsed: 0.26073	MiB: 4096.00000	Copy: 15709.678 MiB/s
+3	Method: MEMCPY	Elapsed: 0.26135	MiB: 4096.00000	Copy: 15672.410 MiB/s
+4	Method: MEMCPY	Elapsed: 0.26108	MiB: 4096.00000	Copy: 15688.437 MiB/s
+5	Method: MEMCPY	Elapsed: 0.26042	MiB: 4096.00000	Copy: 15728.439 MiB/s
+6	Method: MEMCPY	Elapsed: 0.26146	MiB: 4096.00000	Copy: 15665.637 MiB/s
+7	Method: MEMCPY	Elapsed: 0.26136	MiB: 4096.00000	Copy: 15672.170 MiB/s
+8	Method: MEMCPY	Elapsed: 0.26078	MiB: 4096.00000	Copy: 15706.485 MiB/s
+9	Method: MEMCPY	Elapsed: 0.26085	MiB: 4096.00000	Copy: 15702.330 MiB/s
+AVG	Method: MEMCPY	Elapsed: 0.26103	MiB: 4096.00000	Copy: 15691.701 MiB/s
+0	Method: DUMB	Elapsed: 2.89253	MiB: 4096.00000	Copy: 1416.062 MiB/s
+1	Method: DUMB	Elapsed: 2.89114	MiB: 4096.00000	Copy: 1416.742 MiB/s
+2	Method: DUMB	Elapsed: 2.89177	MiB: 4096.00000	Copy: 1416.432 MiB/s
+3	Method: DUMB	Elapsed: 2.89048	MiB: 4096.00000	Copy: 1417.065 MiB/s
+4	Method: DUMB	Elapsed: 2.89254	MiB: 4096.00000	Copy: 1416.057 MiB/s
+5	Method: DUMB	Elapsed: 2.89032	MiB: 4096.00000	Copy: 1417.142 MiB/s
+6	Method: DUMB	Elapsed: 2.89157	MiB: 4096.00000	Copy: 1416.533 MiB/s
+7	Method: DUMB	Elapsed: 2.89173	MiB: 4096.00000	Copy: 1416.453 MiB/s
+8	Method: DUMB	Elapsed: 2.89212	MiB: 4096.00000	Copy: 1416.262 MiB/s
+9	Method: DUMB	Elapsed: 2.89066	MiB: 4096.00000	Copy: 1416.976 MiB/s
+AVG	Method: DUMB	Elapsed: 2.89149	MiB: 4096.00000	Copy: 1416.572 MiB/s
+0	Method: MCBLOCK	Elapsed: 0.26532	MiB: 4096.00000	Copy: 15437.671 MiB/s
+1	Method: MCBLOCK	Elapsed: 0.26577	MiB: 4096.00000	Copy: 15412.054 MiB/s
+2	Method: MCBLOCK	Elapsed: 0.26510	MiB: 4096.00000	Copy: 15450.890 MiB/s
+3	Method: MCBLOCK	Elapsed: 0.26570	MiB: 4096.00000	Copy: 15416.115 MiB/s
+4	Method: MCBLOCK	Elapsed: 0.26463	MiB: 4096.00000	Copy: 15478.332 MiB/s
+5	Method: MCBLOCK	Elapsed: 0.26534	MiB: 4096.00000	Copy: 15436.624 MiB/s
+6	Method: MCBLOCK	Elapsed: 0.26497	MiB: 4096.00000	Copy: 15458.645 MiB/s
+7	Method: MCBLOCK	Elapsed: 0.26470	MiB: 4096.00000	Copy: 15473.946 MiB/s
+8	Method: MCBLOCK	Elapsed: 0.26486	MiB: 4096.00000	Copy: 15465.066 MiB/s
+9	Method: MCBLOCK	Elapsed: 0.26508	MiB: 4096.00000	Copy: 15451.997 MiB/s
+AVG	Method: MCBLOCK	Elapsed: 0.26515	MiB: 4096.00000	Copy: 15448.104 MiB/s
+
+[ec2-user@ip-172-31-85-115 mbw]$  lstopo
+Machine (16GB)
+  Package L#0 + L3 L#0 (32MB)
+    L2 L#0 (1024KB) + L1d L#0 (64KB) + L1i L#0 (64KB) + Core L#0 + PU L#0 (P#0)
+    L2 L#1 (1024KB) + L1d L#1 (64KB) + L1i L#1 (64KB) + Core L#1 + PU L#1 (P#1)
+  HostBridge L#0
+    PCI 1d0f:8061
+    PCI 1d0f:ec20
+      Net L#0 "eth0"
+~~~~
+
 ### r5.large with 1024 GB root EBS volume
+
+CPU Benchmark:
 
 ~~~~
    #    #  #    #  #  #    #          #####   ######  #    #   ####   #    #
@@ -294,4 +350,57 @@ Shell Scripts (8 concurrent)                      6.0       1245.6   2076.0
 System Call Overhead                          15000.0     587301.4    391.5
                                                                    ========
 System Benchmarks Index Score                                        1549.3
+~~~~
+
+Memory Benchmark:
+
+~~~~
+[ec2-user@ip-172-31-89-96 mbw]$ ./mbw 4096
+Long uses 8 bytes. Allocating 2*536870912 elements = 8589934592 bytes of memory.
+Using 262144 bytes as blocks for memcpy block copy test.
+Getting down to business... Doing 10 runs per test.
+0	Method: MEMCPY	Elapsed: 0.86192	MiB: 4096.00000	Copy: 4752.203 MiB/s
+1	Method: MEMCPY	Elapsed: 0.86208	MiB: 4096.00000	Copy: 4751.272 MiB/s
+2	Method: MEMCPY	Elapsed: 0.86214	MiB: 4096.00000	Copy: 4750.957 MiB/s
+3	Method: MEMCPY	Elapsed: 0.86234	MiB: 4096.00000	Copy: 4749.889 MiB/s
+4	Method: MEMCPY	Elapsed: 0.86283	MiB: 4096.00000	Copy: 4747.175 MiB/s
+5	Method: MEMCPY	Elapsed: 0.86273	MiB: 4096.00000	Copy: 4747.736 MiB/s
+6	Method: MEMCPY	Elapsed: 0.86223	MiB: 4096.00000	Copy: 4750.445 MiB/s
+7	Method: MEMCPY	Elapsed: 0.86198	MiB: 4096.00000	Copy: 4751.872 MiB/s
+8	Method: MEMCPY	Elapsed: 0.86192	MiB: 4096.00000	Copy: 4752.170 MiB/s
+9	Method: MEMCPY	Elapsed: 0.86223	MiB: 4096.00000	Copy: 4750.456 MiB/s
+AVG	Method: MEMCPY	Elapsed: 0.86224	MiB: 4096.00000	Copy: 4750.417 MiB/s
+0	Method: DUMB	Elapsed: 1.19139	MiB: 4096.00000	Copy: 3438.013 MiB/s
+1	Method: DUMB	Elapsed: 1.19136	MiB: 4096.00000	Copy: 3438.076 MiB/s
+2	Method: DUMB	Elapsed: 1.19066	MiB: 4096.00000	Copy: 3440.123 MiB/s
+3	Method: DUMB	Elapsed: 1.19241	MiB: 4096.00000	Copy: 3435.057 MiB/s
+4	Method: DUMB	Elapsed: 1.19233	MiB: 4096.00000	Copy: 3435.305 MiB/s
+5	Method: DUMB	Elapsed: 1.18928	MiB: 4096.00000	Copy: 3444.086 MiB/s
+6	Method: DUMB	Elapsed: 1.18906	MiB: 4096.00000	Copy: 3444.749 MiB/s
+7	Method: DUMB	Elapsed: 1.18817	MiB: 4096.00000	Copy: 3447.330 MiB/s
+8	Method: DUMB	Elapsed: 1.18926	MiB: 4096.00000	Copy: 3444.150 MiB/s
+9	Method: DUMB	Elapsed: 1.18960	MiB: 4096.00000	Copy: 3443.168 MiB/s
+AVG	Method: DUMB	Elapsed: 1.19035	MiB: 4096.00000	Copy: 3441.001 MiB/s
+0	Method: MCBLOCK	Elapsed: 0.86259	MiB: 4096.00000	Copy: 4748.512 MiB/s
+1	Method: MCBLOCK	Elapsed: 0.86124	MiB: 4096.00000	Copy: 4755.939 MiB/s
+2	Method: MCBLOCK	Elapsed: 0.86310	MiB: 4096.00000	Copy: 4745.684 MiB/s
+3	Method: MCBLOCK	Elapsed: 0.86182	MiB: 4096.00000	Copy: 4752.749 MiB/s
+4	Method: MCBLOCK	Elapsed: 0.86306	MiB: 4096.00000	Copy: 4745.926 MiB/s
+5	Method: MCBLOCK	Elapsed: 0.86225	MiB: 4096.00000	Copy: 4750.384 MiB/s
+6	Method: MCBLOCK	Elapsed: 0.86194	MiB: 4096.00000	Copy: 4752.093 MiB/s
+7	Method: MCBLOCK	Elapsed: 0.86254	MiB: 4096.00000	Copy: 4748.782 MiB/s
+8	Method: MCBLOCK	Elapsed: 0.86282	MiB: 4096.00000	Copy: 4747.224 MiB/s
+9	Method: MCBLOCK	Elapsed: 0.86362	MiB: 4096.00000	Copy: 4742.838 MiB/s
+AVG	Method: MCBLOCK	Elapsed: 0.86250	MiB: 4096.00000	Copy: 4749.010 MiB/s
+
+[ec2-user@ip-172-31-89-96 mbw]$ /usr/bin/lstopo-no-graphics
+Machine (15GB)
+  Package L#0 + L3 L#0 (33MB) + L2 L#0 (1024KB) + L1d L#0 (32KB) + L1i L#0 (32KB) + Core L#0
+    PU L#0 (P#0)
+    PU L#1 (P#1)
+  HostBridge L#0
+    PCI 1d0f:1111
+    PCI 1d0f:8061
+    PCI 1d0f:ec20
+      Net L#0 "eth0"
 ~~~~
