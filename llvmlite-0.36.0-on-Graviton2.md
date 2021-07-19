@@ -12,14 +12,14 @@ git tag -l
 git checkout llvmorg-10.0.1
 ~~~~
 
-(3) Build and install LLVM.
+(3) Build and install LLVM. Here we use 4 threads to speed up the build process. If you use a bigger instance type, further speed-up can be achieved by setting a bigger number of concurrent threads.
 
 ~~~~
 cd ~
 mkdir mybuilddir
 cd mybuilddir
 cmake3 ~/llvm-project/llvm
-cmake3 --build .
+cmake3 --build . -- -j 4
 sudo cmake3 --build . --target install
 ~~~~
 
