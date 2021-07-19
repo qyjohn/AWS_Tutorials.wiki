@@ -1,8 +1,8 @@
 A lot of people said they were unable to install llvmlite on Graviton2. The real issue here seems to be llvmlite requires LLVM 10.0.x or 9.0.x, but is not able to work with a higher version (currently 11.1.0). As such, customer needs to install LLVM 10.0.x instead of the latest version. I have tested the following approach and I was successful in installing llvmlite with pip on Amazon Linux 2 on c6g.xlarge.
 
-###(1) Launch a c6g.xlarge instance withAmazon Linux 2, with 100 GB EBS volume. The large EBS volume is needed to build LLVM from source code.
+### (1) Launch a c6g.xlarge instance withAmazon Linux 2, with 100 GB EBS volume. The large EBS volume is needed to build LLVM from source code.
 
-###(2) Download LLVM source code and checkout version 10.0.1.
+### (2) Download LLVM source code and checkout version 10.0.1.
 
 ~~~~
 sudo yum install gcc gcc-c++ cmake3 git
@@ -12,7 +12,7 @@ git tag -l
 git checkout llvmorg-10.0.1
 ~~~~
 
-###(3) Build and install LLVM.
+### (3) Build and install LLVM.
 
 ~~~~
 cd ~
@@ -23,7 +23,7 @@ cmake3 --build .
 sudo cmake3 --build . --target install
 ~~~~
 
-###(4) Create a virtual environment and install llvmlite with pip.
+### (4) Create a virtual environment and install llvmlite with pip.
 
 ~~~~
 python3 -m venv test
