@@ -12,23 +12,39 @@ git tag -l
 git checkout llvmorg-10.0.1
 ~~~~
 
-(3) Build and install LLVM. Here we use 4 threads to speed up the build process. If you use a bigger instance type, further speed-up can be achieved by setting a bigger number of concurrent threads.
+(3) Build and install LLVM. Here we use 2 threads to speed up the build process. If you use a bigger instance type, further speed-up can be achieved by setting a bigger number of concurrent threads.
 
 ~~~~
 cd ~
 mkdir mybuilddir
 cd mybuilddir
 cmake3 ~/llvm-project/llvm
-cmake3 --build . -- -j 4
+cmake3 --build . -- -j 2
 sudo cmake3 --build . --target install
 ~~~~
 
 (4) Create a virtual environment and install llvmlite with pip.
 
 ~~~~
-python3 -m venv test
-source test/bin/activate
-pip install pip --upgrade
-pip install llvmlite
-~~~~
+[ec2-user@ip-172-31-18-2 ~]$ python3 -m venv test
 
+[ec2-user@ip-172-31-18-2 ~]$ source test/bin/activate
+
+(test) [ec2-user@ip-172-31-18-2 ~]$ pip install pip --upgrade
+Collecting pip
+  Using cached pip-21.1.3-py3-none-any.whl (1.5 MB)
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 20.1.1
+    Uninstalling pip-20.1.1:
+      Successfully uninstalled pip-20.1.1
+Successfully installed pip-21.1.3
+
+(test) [ec2-user@ip-172-31-18-2 ~]$ pip install llvmlite
+Collecting llvmlite
+  Using cached llvmlite-0.36.0.tar.gz (126 kB)
+Using legacy 'setup.py install' for llvmlite, since package 'wheel' is not installed.
+Installing collected packages: llvmlite
+    Running setup.py install for llvmlite ... done
+Successfully installed llvmlite-0.36.0
+~~~~
