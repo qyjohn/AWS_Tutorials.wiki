@@ -177,4 +177,31 @@ $>exit
 #bye
 ~~~~
 
-  
+### Syabru Nagios JMX Plugin
+
+The [Syabru Nagios JMX Plugin](https://snippets.syabru.ch/nagios-jmx-plugin/) is a JMX monitoring plugin for Nagios. It is a tool that is very convenient if you just want to quickly get the value of a particular attribute exposed by JMX.
+
+Download the plugin:
+
+~~~~
+wget https://snippets.syabru.ch/nagios-jmx-plugin/download/nagios-jmx-plugin.zip
+unzip nagios-jmx-plugin.zip
+cd nagios-jmx-plugin-1.2.3
+~~~~
+
+Do a simple query for HeapMemoryUsage:
+
+~~~~
+[hadoop@ip-172-31-78-131 nagios-jmx-plugin-1.2.3]$ java -jar check_jmx.jar -U service:jmx:rmi:///jndi/rmi://localhost:9080/jmxrmi  -O java.lang:type=Memory -A HeapMemoryUsage -K used
+JMX OK - HeapMemoryUsage.used = 335378592 | 'HeapMemoryUsage used'=335378592;;;;
+~~~~
+
+Do a simple query for QueuedQueries:
+
+~~~~
+[hadoop@ip-172-31-78-131 nagios-jmx-plugin-1.2.3]$ java -jar check_jmx.jar -U service:jmx:rmi:///jndi/rmi://localhost:9080/jmxrmi  -O presto.execution:name=QueryManager -A QueuedQueries
+JMX OK - QueuedQueries = 0 | 'QueuedQueries'=0;;;;
+~~~~
+
+In practice, you can use **JMX Term** to see what is being exposed by JMX, then use **Syabru Nagios JMX Plugin** to develop scripts for automation.
+
