@@ -100,6 +100,81 @@ presto:current> exit
 
 ### JMX Term
 
-[JMX Term](https://docs.cyclopsgroup.org/jmxterm) is an open source command line based interactive JMX client written in Java. It lets user access a Java MBean server in command line console without graphical environment.
+[JMX Term](https://docs.cyclopsgroup.org/jmxterm) is an open source command line based interactive JMX client written in Java. It lets user access a Java MBean server in command line console without graphical environment. In this section, we briefly introduce how to use JMX Term to observe what happens in Presto.
+
+Download JMX Term:
+
+~~~~
+wget https://github.com/jiaqi/jmxterm/releases/download/v1.0.2/jmxterm-1.0.2-uber.jar 
+~~~~
+
+Start JMX Term:
+
+~~~~
+[hadoop@ip-172-31-79-200 ~]$ java -jar jmxterm-1.0.2-uber.jar
+Delete /home/hadoop/.jmxterm_history if you encounter error right after launching me.
+Welcome to JMX terminal. Type "help" for available commands.
+
+$>help
+#following commands are available to use:
+about    - Display about page
+bean     - Display or set current selected MBean. 
+beans    - List available beans under a domain or all domains
+bye      - Terminate console and exit
+close    - Close current JMX connection
+domain   - Display or set current selected domain. 
+domains  - List all available domain names
+exit     - Terminate console and exit
+get      - Get value of MBean attribute(s)
+help     - Display available commands or usage of a command
+info     - Display detail information about an MBean
+jvms     - List all running local JVM processes
+open     - Open JMX session or display current connection
+option   - Set options for command session
+quit     - Terminate console and exit
+run      - Invoke an MBean operation
+set      - Set value of an MBean attribute
+subscribe - Subscribe to the notifications of a bean
+unsubscribe - Unsubscribe the notifications of an earlier subscribed bean
+watch    - Watch the value of one MBean attribute constantly
+
+$>open localhost:9080
+#Connection to localhost:9080 is opened
+
+$>beans
+#domain = JMImplementation:
+JMImplementation:type=MBeanServerDelegate
+#domain = com.sun.management:
+com.sun.management:type=DiagnosticCommand
+com.sun.management:type=HotSpotDiagnostic
+#domain = io.airlift.discovery.client:
+io.airlift.discovery.client:name=Announcer
+io.airlift.discovery.client:name=ServiceInventory
+... ...
+presto.type:name=TypeOperatorsCache
+#domain = sun.nio.ch:
+sun.nio.ch:context=HTTP_1_1_h2c@20d3fff4,id=0,type=serversocketchannelimpl
+
+$> bean presto.execution:name=QueryManager
+#bean is set to presto.execution:name=QueryManager
+
+$>info
+#mbean = presto.execution:name=QueryManager
+#class name = io.prestosql.dispatcher.DispatchManager
+# attributes
+  %0   - AbandonedQueries.FifteenMinute.Count (double, r)
+  %1   - AbandonedQueries.FifteenMinute.Rate (double, r)
+  %2   - AbandonedQueries.FiveMinute.Count (double, r)
+  %3   - AbandonedQueries.FiveMinute.Rate (double, r)
+  %4   - AbandonedQueries.OneMinute.Count (double, r)
+  ... ...
+
+$>get QueuedQueries
+#mbean = presto.execution:name=QueryManager:
+QueuedQueries = 0;
+
+$>exit
+#bye
+~~~~
 
   
