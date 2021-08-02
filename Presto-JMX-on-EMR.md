@@ -25,7 +25,7 @@ sudo systemctl restart presto-server
 Take a quick look at the JMX tables in Presto:
 
 ~~~~
-[hadoop@ip-172-31-78-131 catalog]$ presto-cli 
+$ presto-cli 
 presto> USE jmx.current;
 USE
 
@@ -111,7 +111,7 @@ wget https://github.com/jiaqi/jmxterm/releases/download/v1.0.2/jmxterm-1.0.2-ube
 Start JMX Term:
 
 ~~~~
-[hadoop@ip-172-31-79-200 ~]$ java -jar jmxterm-1.0.2-uber.jar
+$ java -jar jmxterm-1.0.2-uber.jar
 Delete /home/hadoop/.jmxterm_history if you encounter error right after launching me.
 Welcome to JMX terminal. Type "help" for available commands.
 
@@ -192,14 +192,14 @@ cd nagios-jmx-plugin-1.2.3
 Do a simple query for HeapMemoryUsage:
 
 ~~~~
-[hadoop@ip-172-31-78-131 nagios-jmx-plugin-1.2.3]$ java -jar check_jmx.jar -U service:jmx:rmi:///jndi/rmi://localhost:9080/jmxrmi  -O java.lang:type=Memory -A HeapMemoryUsage -K used
+$ java -jar check_jmx.jar -U service:jmx:rmi:///jndi/rmi://localhost:9080/jmxrmi  -O java.lang:type=Memory -A HeapMemoryUsage -K used
 JMX OK - HeapMemoryUsage.used = 335378592 | 'HeapMemoryUsage used'=335378592;;;;
 ~~~~
 
 Do a simple query for QueuedQueries:
 
 ~~~~
-[hadoop@ip-172-31-78-131 nagios-jmx-plugin-1.2.3]$ java -jar check_jmx.jar -U service:jmx:rmi:///jndi/rmi://localhost:9080/jmxrmi  -O presto.execution:name=QueryManager -A QueuedQueries
+$ java -jar check_jmx.jar -U service:jmx:rmi:///jndi/rmi://localhost:9080/jmxrmi  -O presto.execution:name=QueryManager -A QueuedQueries
 JMX OK - QueuedQueries = 0 | 'QueuedQueries'=0;;;;
 ~~~~
 
